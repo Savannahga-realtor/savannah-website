@@ -1,12 +1,12 @@
-"""Monthly market update: check new 180-day figures, save them, and rebuild the site.
+"""Weekly market update: check new 180-day figures, save them, and rebuild the site.
 
     python3 scripts/update_market.py data/market-new.json [--force]
 
 The new file has the same shape as data/market.json (see AUTOMATION.md). If any check fails, nothing is
 changed and the script exits with status 1, listing the problems. --force skips only the
-"changed too much since last month" checks, for a change John has confirmed.
+"changed too much since the last update" checks, for a change John has confirmed.
 
-On success: the old figures are kept in data/history/<as_of>.json, data/market.json is replaced, the site is
+On success: the previous figures are kept in data/history/<as_of>.json, data/market.json is replaced, the site is
 rebuilt (scripts/build.py), and a short old → new summary is printed for the commit message and for John.
 """
 import json, os, sys, shutil, datetime

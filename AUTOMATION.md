@@ -1,6 +1,6 @@
-# Monthly market update
+# Weekly market update
 
-Once a month a scheduled task refreshes the 180-day market figures on savannahga-realtor.com. It pulls the figures from John's MLS connection (SourceRE), saves them in `data/market.json`, rebuilds the pages that show them, and pushes to `main`. Netlify then publishes the site on its own.
+Every Monday morning, a scheduled task refreshes the 180-day market figures on savannahga-realtor.com. It pulls the figures from John's MLS connection (SourceRE), saves them in `data/market.json`, rebuilds the pages that show them, and pushes to `main`. Netlify then publishes the site on its own.
 
 The live charts on the Market overview page are separate: they come from ShowingTime+ InfoSparks and refresh themselves nightly.
 
@@ -33,7 +33,7 @@ Rules the pages follow:
   - Steady: everything else
 - Only the 13 ZIPs in `AREAS` with 10 or more sales are shown in the ZIP table.
 
-## Steps for the monthly run
+## Steps for each weekly run
 
 Work in a clone of `Savannahga-realtor/savannah-website`. Run `pip install beautifulsoup4` if it's missing.
 
@@ -45,7 +45,7 @@ Work in a clone of `Savannahga-realtor/savannah-website`. Run `pip install beaut
 
 ### 2. MLS calls
 
-Use only the SourceRE tools below, and keep only the totals they return. Never save listing rows or addresses to the repo, a file or anywhere else: the site shows market statistics only. Each run makes about 11 calls.
+Use only the SourceRE tools below, and keep only the totals they return. Never save listing rows or addresses to the repo, a file or anywhere else: the site shows market statistics only. Each run makes about 11 calls, which is roughly 45–50 a month against the plan’s limit of 100 requests per 30 days. Running daily would need about 330, so it stays weekly.
 
 | # | Tool and arguments | Gives |
 |---|---|---|
@@ -105,11 +105,11 @@ It checks the figures for:
 - missing fields
 - implausible values
 - price ranges that don't add up
-- jumps of more than 30% in price or 60% in sales or listings since last month
+- jumps of more than 30% in price or 60% in sales or listings since the last update
 
 If anything fails, it changes nothing and exits with status 1. If it passes, it:
 
-- keeps last month's figures in `data/history/`
+- keeps the previous figures in `data/history/`
 - rebuilds the pages and updates the sitemap dates
 - prints an old → new summary
 
