@@ -138,7 +138,7 @@ main{max-width:1060px;margin:0 auto;padding:44px 24px 80px}
   <div class="hero-eye">Last 180 Days · Savannah Metro · Chatham County</div>
   <h1>Market<br><em>Overview</em></h1>
   <p class="hero-sub">A data-driven look at what's happening in Savannah real estate right now</p>
-  <div class="report-date">Data Period: Last 180 Days of Closed Sales · Updated December 13, 2026</div>
+  <div class="report-date">Data Period: Last 180 Days of Closed Sales · Updated <span data-m="date_long">December 13, 2026</span></div>
 </div>
 
 <main>
@@ -152,49 +152,49 @@ main{max-width:1060px;margin:0 auto;padding:44px 24px 80px}
   <div class="stat-grid">
     <div class="stat-card">
       <div class="stat-label">Closed Sales (last 180 days)</div>
-      <div class="stat-value big">2,056</div>
+      <div class="stat-value big"><span data-m="sold">2,056</span></div>
       <div class="stat-note">All property types</div>
     </div>
     <div class="stat-card">
       <div class="stat-label">Avg. Sale Price</div>
-      <div class="stat-value big">$472,496</div>
-      <div class="stat-note">Median: $357,500</div>
+      <div class="stat-value big"><span data-m="avg_price">$472,496</span></div>
+      <div class="stat-note">Median: <span data-m="med_price">$357,500</span></div>
     </div>
     <div class="stat-card">
       <div class="stat-label">Avg. Days on Market</div>
-      <div class="stat-value big">86</div>
-      <div class="stat-note">Median: 63 days</div>
+      <div class="stat-value big"><span data-m="avg_dom">86</span></div>
+      <div class="stat-note">Median: <span data-m="med_dom">63</span> days</div>
     </div>
     <div class="stat-card">
       <div class="stat-label">Active Listings</div>
-      <div class="stat-value big">1,786</div>
+      <div class="stat-value big"><span data-m="active">1,786</span></div>
       <div class="stat-note">Current inventory</div>
     </div>
     <div class="stat-card">
       <div class="stat-label">Pending / Under Contract</div>
-      <div class="stat-value big">393</div>
+      <div class="stat-value big"><span data-m="pending">393</span></div>
       <div class="stat-note">Sales in progress</div>
     </div>
     <div class="stat-card">
       <div class="stat-label">Months of Supply</div>
-      <div class="stat-value big">5.2</div>
-      <div class="stat-badge badge-neutral">Balanced Market</div>
+      <div class="stat-value big"><span data-m="mos">5.2</span></div>
+      <div class="stat-badge badge-neutral"><span data-m="market_title">Balanced Market</span></div>
     </div>
     <div class="stat-card">
       <div class="stat-label">Avg. Sq Ft (Closed)</div>
-      <div class="stat-value big">2,043</div>
-      <div class="stat-note">Median: 1,821 sq ft</div>
+      <div class="stat-value big"><span data-m="avg_sqft">2,043</span></div>
+      <div class="stat-note">Median: <span data-m="med_sqft">1,821</span> sq ft</div>
     </div>
     <div class="stat-card">
       <div class="stat-label">Avg. Price / Sq Ft</div>
-      <div class="stat-value big">$227</div>
-      <div class="stat-note">Median: $201</div>
+      <div class="stat-value big"><span data-m="avg_ppsf">$227</span></div>
+      <div class="stat-note">Median: <span data-m="med_ppsf">$201</span></div>
     </div>
   </div>
 
   <div class="pull-quote">
-    <p>With about 5.2 months of supply, Savannah remains a balanced market. Homes are closing at 97.4% of list price and moving in an average of 86 days. Well-prepared, correctly priced homes are still selling briskly, while overpriced listings sit.</p>
-    <cite>John Blanton · Corcoran Austin Hill Realty · December 2026</cite>
+    <p>With about <span data-m="mos">5.2</span> months of supply, Savannah is a <span data-m="market">balanced market</span>. Homes are closing at <span data-m="s2l">97.4%</span> of list price and moving in an average of <span data-m="avg_dom">86</span> days. <span data-m="quote_end">Well-prepared, correctly priced homes are still selling briskly, while overpriced listings sit.</span></p>
+    <cite>John Blanton · Corcoran Austin Hill Realty · <span data-m="month_year">December 2026</span></cite>
   </div>
 
   <div class="section-divider"></div>
@@ -207,7 +207,7 @@ main{max-width:1060px;margin:0 auto;padding:44px 24px 80px}
 
   <div class="two-col" style="margin-bottom:36px">
     <div class="bar-chart">
-      <div class="bar-chart-title">Closed Sales by Price Range</div>
+      <div class="bar-chart-title">Closed Sales by Price Range</div><!--m:bands-->
       <div class="bar-row">
         <div class="bar-label">Under $250K</div>
         <div class="bar-track"><div class="bar-fill" style="width:49%;background:#1A3A5C"><span class="bar-count">318</span></div></div>
@@ -237,11 +237,11 @@ main{max-width:1060px;margin:0 auto;padding:44px 24px 80px}
         <div class="bar-label">$800K+</div>
         <div class="bar-track"><div class="bar-fill" style="width:33%;background:#1A3A5C"><span class="bar-count">218</span></div></div>
         <div class="bar-val">11%</div>
-      </div>
+      </div><!--/m:bands-->
     </div>
 
     <div class="bar-chart">
-      <div class="bar-chart-title">Property Types (Closed Sales)</div>
+      <div class="bar-chart-title">Property Types (Closed Sales)</div><!--m:types-->
       <div class="bar-row">
         <div class="bar-label">Single Family</div>
         <div class="bar-track"><div class="bar-fill" style="width:100%;background:#1E5480"><span class="bar-count">1,743</span></div></div>
@@ -256,9 +256,9 @@ main{max-width:1060px;margin:0 auto;padding:44px 24px 80px}
         <div class="bar-label">Condo</div>
         <div class="bar-track"><div class="bar-fill" style="width:6%;background:#1A3A5C"><span class="bar-count">108</span></div></div>
         <div class="bar-val">5%</div>
-      </div>
+      </div><!--/m:types-->
       <div style="margin-top:24px">
-        <div class="bar-chart-title" style="font-size:15px;margin-bottom:14px">Bedroom Distribution (SFR)</div>
+        <div class="bar-chart-title" style="font-size:15px;margin-bottom:14px">Bedroom Distribution (SFR)</div><!--m:beds-->
         <div class="bar-row">
           <div class="bar-label">2 bedroom</div>
           <div class="bar-track"><div class="bar-fill" style="width:11%;background:#1A3A5C"><span class="bar-count">94</span></div></div>
@@ -278,7 +278,7 @@ main{max-width:1060px;margin:0 auto;padding:44px 24px 80px}
           <div class="bar-label">5+ bedroom</div>
           <div class="bar-track"><div class="bar-fill" style="width:23%;background:#1A3A5C"><span class="bar-count">202</span></div></div>
           <div class="bar-val">12%</div>
-        </div>
+        </div><!--/m:beds-->
       </div>
     </div>
   </div>
@@ -291,7 +291,7 @@ main{max-width:1060px;margin:0 auto;padding:44px 24px 80px}
     <div class="section-title">Sales by <em>Zip Code</em></div>
   </div>
 
-  <p style="font-size:15px;font-style:italic;color:var(--muted);margin-bottom:20px;line-height:1.7">The 31419 southside zip led the market in volume with 332 closed sales, while 31411 (Skidaway Island) had the highest median price at $847,000 and still sold in a median of 53 days. Garden City (31408) moved fastest at 37 days, and the Historic District (31401) saw the longest median days on market at 86 days.</p>
+  <p style="font-size:15px;font-style:italic;color:var(--muted);margin-bottom:20px;line-height:1.7"><span data-m="zip_intro">The 31419 southside zip led the market in volume with 332 closed sales, while 31411 (Skidaway Island) had the highest median price at $847,000 and still sold in a median of 53 days. Garden City (31408) moved fastest at 37 days, and the Historic District (31401) saw the longest median days on market at 86 days.</span></p>
 
   <div style="overflow-x:auto;margin-bottom:36px">
     <table class="data-table">
@@ -305,7 +305,7 @@ main{max-width:1060px;margin:0 auto;padding:44px 24px 80px}
           <th>Market Signal</th>
         </tr>
       </thead>
-                  <tbody>
+                  <tbody><!--m:zip_rows-->
         <tr><td><strong>31419</strong></td><td>Southside (Windsor Forest, Georgetown, Coffee Bluff)</td><td>332</td><td class="td-price">$329,000</td><td class="td-dom">60 days</td><td><span class="stat-badge badge-up">Active</span></td></tr>
         <tr><td><strong>31322</strong></td><td>Pooler</td><td>243</td><td class="td-price">$350,000</td><td class="td-dom">75 days</td><td><span class="stat-badge badge-neutral">Steady</span></td></tr>
         <tr><td><strong>31405</strong></td><td>Ardsley Park, Baldwin Park, Midtown</td><td>237</td><td class="td-price">$420,000</td><td class="td-dom">53 days</td><td><span class="stat-badge badge-up">Fast</span></td></tr>
@@ -319,7 +319,7 @@ main{max-width:1060px;margin:0 auto;padding:44px 24px 80px}
         <tr><td><strong>31328</strong></td><td>Tybee Island</td><td>57</td><td class="td-price">$605,000</td><td class="td-dom">82 days</td><td><span class="stat-badge badge-neutral">Slower</span></td></tr>
         <tr><td><strong>31415</strong></td><td>West Savannah</td><td>41</td><td class="td-price">$165,000</td><td class="td-dom">60 days</td><td><span class="stat-badge badge-neutral">Value</span></td></tr>
         <tr><td><strong>31408</strong></td><td>Garden City</td><td>29</td><td class="td-price">$249,000</td><td class="td-dom">37 days</td><td><span class="stat-badge badge-up">Fast</span></td></tr>
-      </tbody>
+      <!--/m:zip_rows--></tbody>
     </table>
   </div>
 
@@ -337,29 +337,29 @@ main{max-width:1060px;margin:0 auto;padding:44px 24px 80px}
       <div class="context-item">
         <span class="context-item-icon">✅</span>
         <div class="context-item-text">
-          <strong>A balanced, workable market</strong>
-          About 5.2 months of supply gives buyers real leverage. You have room to negotiate on price, repairs, and closing costs without the pressure of frantic bidding wars.
+          <strong><span data-m="buy1_title">A balanced, workable market</span></strong>
+          <span data-m="buy1_text">About 5.2 months of supply gives buyers real leverage. You have room to negotiate on price, repairs, and closing costs without the pressure of frantic bidding wars.</span>
         </div>
       </div>
       <div class="context-item">
         <span class="context-item-icon">⏱️</span>
         <div class="context-item-text">
-          <strong>86-day average — move deliberately</strong>
-          More than a quarter of homes sold within 30 days. You have time to make a smart decision, but the best homes don't sit.
+          <strong><span data-m="avg_dom">86</span>-day average — move deliberately</strong>
+          Half of all homes sold in <span data-m="med_dom">63</span> days or less. You have time to make a smart decision, but the best homes don't sit.
         </div>
       </div>
       <div class="context-item">
         <span class="context-item-icon">💡</span>
         <div class="context-item-text">
-          <strong>$250K–$450K is the sweet spot</strong>
-          52% of all closed sales fall in the $250K–$450K range — the deepest pool of buyers and the most options.
+          <strong><span data-m="sweet_range">$250K–$450K</span> is the sweet spot</strong>
+          <span data-m="sweet_pct">52%</span> of all closed sales fall in the <span data-m="sweet_range">$250K–$450K</span> range — the deepest pool of buyers and the most options.
         </div>
       </div>
       <div class="context-item">
         <span class="context-item-icon">📍</span>
         <div class="context-item-text">
-          <strong>Fastest moving: 31408, 31410, 31406</strong>
-          Garden City, Wilmington Island, and Sandfly/Isle of Hope are moving in 37–52 days — well below the 63-day market median.
+          <strong>Fastest moving: <span data-m="fast_zips">31408, 31410, 31406</span></strong>
+          <span data-m="fast_names">Garden City, Wilmington Island, and Sandfly/Isle of Hope</span> are moving in <span data-m="fast_range">37–52</span> days — <span data-m="fast_cmp">well below</span> the <span data-m="med_dom">63</span>-day market median.
         </div>
       </div>
     </div>
@@ -370,35 +370,35 @@ main{max-width:1060px;margin:0 auto;padding:44px 24px 80px}
         <span class="context-item-icon">⚠️</span>
         <div class="context-item-text">
           <strong>Price it right from day one</strong>
-          Even in a balanced market, overpriced listings sit and accumulate DOM stigma. Homes are closing at 97.4% of list — pricing precision matters. The first two weeks are everything.
+          Even in a <span data-m="market">balanced market</span>, overpriced listings sit and accumulate DOM stigma. Homes are closing at <span data-m="s2l">97.4%</span> of list — pricing precision matters. The first two weeks are everything.
         </div>
       </div>
       <div class="context-item">
         <span class="context-item-icon">📸</span>
         <div class="context-item-text">
           <strong>Presentation wins more than ever</strong>
-          In a buyer's market, the best-presented homes capture the buyer pool. Professional photos, staging, and clean curb appeal are essential.
+          In any market, the best-presented homes capture the buyer pool. Professional photos, staging, and clean curb appeal are essential.
         </div>
       </div>
       <div class="context-item">
         <span class="context-item-icon">🏡</span>
         <div class="context-item-text">
-          <strong>3-bedroom homes are your buyer</strong>
-          51% of all closed sales were 3-bedroom homes. This is who's buying — price and present accordingly.
+          <strong><span data-m="beds_top">3</span>-bedroom homes are your buyer</strong>
+          <span data-m="beds_top_pct">51%</span> of single-family sales were <span data-m="beds_top">3</span>-bedroom homes. This is who's buying — price and present accordingly.
         </div>
       </div>
       <div class="context-item">
         <span class="context-item-icon">📈</span>
         <div class="context-item-text">
           <strong>Healthy sales pace</strong>
-          1,786 active listings against 2,056 sales in the last 180 days (plus 393 under contract) shows active, price-sensitive demand — it just needs the right product and price to convert.
+          <span data-m="active">1,786</span> active listings against <span data-m="sold">2,056</span> sales in the last 180 days (plus <span data-m="pending">393</span> under contract) shows active, price-sensitive demand — it just needs the right product and price to convert.
         </div>
       </div>
     </div>
   </div>
 
   <div class="method-box">
-    <p>📊 <strong>Data note:</strong> This report is based on 2,056 closed sales over the last 180 days, 1,786 active listings, and 393 pending transactions in the Savannah/Chatham County MLS. All figures represent actual closing prices. Headline figures show the average with the median noted alongside; the neighborhood table uses medians, which are less affected by outliers. Market signals reflect relative DOM compared to the overall average. This report reflects conditions as of December 13, 2026.</p>
+    <p>📊 <strong>Data note:</strong> This report is based on <span data-m="sold">2,056</span> closed sales over the last 180 days, <span data-m="active">1,786</span> active listings, and <span data-m="pending">393</span> pending transactions in the Savannah/Chatham County MLS. All figures represent actual closing prices. Headline figures show the average with the median noted alongside; the neighborhood table uses medians, which are less affected by outliers. Market signals: Active is the ZIP with the most sales, Value the lowest median price, Fast a median of 55 days or less, and Slower 80 days or more. This report reflects conditions as of <span data-m="date_long">December 13, 2026</span>.</p>
   </div>
 
   <div class="cta-box">

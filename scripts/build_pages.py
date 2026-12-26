@@ -6,6 +6,8 @@ in the page's CSS, inline styles and scripts to the dark palette by role (backgr
 """
 import re, sys, os, colorsys
 from bs4 import BeautifulSoup, NavigableString, Comment
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import market
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + '/'
 SRC = ROOT + 'src/old-pages/'
@@ -269,7 +271,7 @@ def build(p):
         raw = re.sub(r'class="btn\b', 'class="tbtn', raw)
     if p['f'] == 'Savannah-Real-Estate-FAQ.html':
         raw = raw.replace('In the current Savannah market (13.5 months of supply as of May 2026), median days on market is 60 days.',
-                          'In the current Savannah market (5.2 months of supply as of December 2026), homes average 86 days on market (median 63).')
+                          'In the current Savannah market (<span data-m="mos">5.2</span> months of supply as of <span data-m="month_year">December 2026</span>), homes average <span data-m="avg_dom">86</span> days on market (median <span data-m="med_dom">63</span>).')
     if p['f'] == 'Savannah-Market-Overview.html':
         raw = raw.replace('Corcoran Austin Hill Realty · September 2026', 'Corcoran Austin Hill Realty · November 2026')
         raw = raw.replace('  <div class="section-divider"></div>\n\n  <!-- PRICE DISTRIBUTION -->', LIVE_HTML + '  <div class="section-divider"></div>\n\n  <!-- PRICE DISTRIBUTION -->', 1)
@@ -277,7 +279,8 @@ def build(p):
     if p['f'] == 'Savannah-Sellers-Guide.html':
         raw = re.sub(r'\.skip\b(?!-)', '.skp', raw)
         raw = re.sub(r'class="skip"', 'class="skp"', raw)
-        raw = raw.replace('Market data reflects conditions as of May 2026', 'Market data reflects conditions as of December 2026')
+        raw = raw.replace('Market data reflects conditions as of May 2026', 'Market data reflects conditions as of <span data-m="month_year">December 2026</span>')
+    raw = market.fill(raw)   # 180-day figures from data/market.json
     soup = BeautifulSoup(raw, 'html.parser')
     head, body = soup.head, soup.body
 

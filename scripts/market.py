@@ -123,6 +123,9 @@ def derive(M):
     V['beds_top'] = top
     V['beds_top_pct'] = pct(beds.get(top, 0), tot)
 
+    for z, v in M['zips'].items():
+        V['zip_' + z] = money(v['med_price'])
+
     # ZIPs
     Z = zip_rows(M)
     if Z:

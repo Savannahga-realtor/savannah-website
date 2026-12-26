@@ -48,7 +48,7 @@ TOC_JS = '''<script>
 </script>'''
 
 def page(p):
-    body = open(SRC + p['src']).read()
+    body = B.market.fill(open(SRC + p['src']).read())   # 180-day figures from data/market.json
     og_desc = p['desc'].replace('"', '&quot;')
     head = f'''<!DOCTYPE html>
 <html lang="en">
@@ -93,4 +93,5 @@ def page(p):
     open(OUT + p['f'], 'w').write(B.add_gtag(head))
     print('built', p['f'], len(head))
 
-for p in PAGES: page(p)
+if __name__ == '__main__':
+    for p in PAGES: page(p)
