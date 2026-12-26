@@ -1,0 +1,96 @@
+"""Build the new long-form pages (taxes, flood and insurance, moving to Savannah, book a call) in the shared design."""
+import sys, os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import build_pages as B
+
+SRC = B.ROOT + 'src/new-pages/'
+OUT = B.OUT
+
+PAGES = [
+    dict(f='Savannah-Property-Taxes.html', src='taxes.html', img='still-rooftops', crumb='Property taxes',
+         eye='Chatham County · City of Savannah · 2026', h1='Property taxes in Savannah',
+         lede='How your bill is figured, the 2026 rates for Chatham County and the City of Savannah, the exemptions that lower it, and the taxes you’ll see at closing.',
+         title='Savannah and Chatham County Property Taxes (2026) | John Blanton, REALTOR®',
+         desc='2026 property tax rates for Chatham County and the City of Savannah, how bills are calculated, homestead and Stephens-Day exemptions, due dates, appeals, and taxes at closing.', toc=True),
+    dict(f='Savannah-Flood-Insurance-Guide.html', src='flood.html', img='still-harbor', crumb='Flood and insurance guide',
+         eye='Flood zones · Insurance · Storm season', h1='Flood and insurance guide',
+         lede='What buyers and sellers in Savannah should know about flood zones, the new FEMA maps, flood insurance, and storm deductibles, from an agent with a career in corporate risk management and insurance.',
+         title='Savannah Flood Zones and Home Insurance Guide | John Blanton, REALTOR®',
+         desc='A plain-English guide to flood zones, the November 2026 FEMA flood maps, flood insurance, hurricane deductibles, and insurance checklists for buying or selling a home in Savannah and Chatham County.', toc=True),
+    dict(f='Moving-to-Savannah.html', src='moving.html', img='still-skyline', crumb='Moving to Savannah',
+         eye='Relocation guide · Savannah and Chatham County', h1='Moving to Savannah',
+         lede='Where to live, what it costs, where the jobs are, and what to take care of in your first 30 days, from a Savannah native who helps people relocate here.',
+         title='Moving to Savannah, GA: Relocation Guide (2026) | John Blanton, REALTOR®',
+         desc='Thinking about moving to Savannah, Georgia? Compare neighborhoods and home prices, see what taxes and insurance cost, learn about jobs, schools, and storm season, and get a first-30-days checklist for new Georgia residents.', toc=True),
+    dict(f='Search-Homes.html', src='search.html', img='still-river', crumb='Search homes',
+         eye='Live MLS search · Savannah and the coast', h1='Search homes for sale',
+         lede='Every active listing in the Savannah-area MLS, from downtown to the islands, in one place.',
+         title='Search Savannah Homes for Sale | John Blanton, REALTOR®',
+         desc='Search homes for sale in Savannah, Chatham County, and the Georgia coast with live MLS listings, then book a showing with John Blanton, REALTOR® with Corcoran Austin Hill Realty.'),
+    dict(f='Book-a-Call.html', src='book.html', img='still-bridge', crumb='Book a call',
+         eye='15 minutes · No pressure', h1='Book a call with John',
+         lede='Buying, selling, or just curious? Pick a time that works for you.',
+         title='Book a Call | John Blanton, Savannah REALTOR®',
+         desc='Book a free 15-minute call with John Blanton, REALTOR® with Corcoran Austin Hill Realty in Savannah, GA.'),
+]
+
+TOC_JS = '''<script>
+{
+  const links = [...document.querySelectorAll('.g-toc a')];
+  const map = new Map(links.map(a => [a.getAttribute('href').slice(1), a]));
+  if ('IntersectionObserver' in window && links.length) {
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { links.forEach(a => a.classList.remove('on')); const a = map.get(e.target.id); if (a) a.classList.add('on'); }
+    }), { rootMargin: '-30% 0px -60% 0px' });
+    map.forEach((a, id) => { const s = document.getElementById(id); if (s) io.observe(s); });
+  }
+}
+</script>'''
+
+def page(p):
+    body = open(SRC + p['src']).read()
+    og_desc = p['desc'].replace('"', '&quot;')
+    head = f'''<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- BUILD-2026-12-12-REDESIGN-v2-MOODY -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{p['title']}</title>
+<meta name="description" content="{og_desc}">
+<link rel="canonical" href="https://savannahga-realtor.com/{p['f']}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="John Blanton, Savannah REALTOR®">
+<meta property="og:title" content="{p['title']}">
+<meta property="og:description" content="{og_desc}">
+<meta property="og:url" content="https://savannahga-realtor.com/{p['f']}">
+<meta property="og:image" content="https://savannahga-realtor.com/img/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+{B.HEAD_SHARED}
+<link rel="stylesheet" href="css/guide.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+{B.SPRITE}
+{B.HEADER.replace('class="l" href="' + p['f'] + '"', 'class="l" href="' + p['f'] + '" aria-current="page"')}
+{B.MENU}
+<section class="phero" data-hero style="background-image:url(media/{p['img']}.jpg)"><div class="wrap">
+<div class="crumb fx"><a href="index.html">Home</a><span aria-hidden="true">/</span><span>{p['crumb']}</span></div>
+<p class="caps fx">{p['eye']}</p>
+<h1 class="fx">{p['h1']}</h1>
+<p class="lede fx">{p['lede']}</p>
+</div></section>
+<main id="main">
+{body}
+</main>
+{B.FOOTER}
+{B.FCALL}
+<script src="js/site.js"></script>
+{TOC_JS if p.get('toc') else ''}
+</body>
+</html>
+'''
+    open(OUT + p['f'], 'w').write(B.add_gtag(head))
+    print('built', p['f'], len(head))
+
+for p in PAGES: page(p)

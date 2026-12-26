@@ -1,0 +1,136 @@
+{
+ "as_of": "2026-12-13",
+ "period_days": 180,
+ "scope": "Closed residential sales in the Savannah Multi-List (Savannah and Chatham County), from John's MLS export",
+ "source": "export",
+ "sold": 2056,
+ "active": 1786,
+ "pending": 393,
+ "avg_price": 472496,
+ "med_price": 357500,
+ "avg_dom": 85.88,
+ "med_dom": 63.0,
+ "avg_sqft": 2043,
+ "med_sqft": 1821,
+ "avg_ppsf": 227.3,
+ "med_ppsf": 201.4,
+ "sale_to_list": 0.9737,
+ "bands": [
+  {
+   "label": "Under $250K",
+   "min": 0,
+   "max": 250000,
+   "count": 318
+  },
+  {
+   "label": "$250K \u2013 $350K",
+   "min": 250000,
+   "max": 350000,
+   "count": 651
+  },
+  {
+   "label": "$350K \u2013 $450K",
+   "min": 350000,
+   "max": 450000,
+   "count": 426
+  },
+  {
+   "label": "$450K \u2013 $600K",
+   "min": 450000,
+   "max": 600000,
+   "count": 264
+  },
+  {
+   "label": "$600K \u2013 $800K",
+   "min": 600000,
+   "max": 800000,
+   "count": 179
+  },
+  {
+   "label": "$800K+",
+   "min": 800000,
+   "max": null,
+   "count": 218
+  }
+ ],
+ "types": {
+  "Single Family": 1743,
+  "Townhouse": 197,
+  "Condo": 108
+ },
+ "beds_sfr": {
+  "0": 2,
+  "1": 1,
+  "2": 94,
+  "3": 893,
+  "4": 551,
+  "5+": 202
+ },
+ "zips": {
+  "31419": {
+   "sold": 332,
+   "med_price": 329000.0,
+   "med_dom": 60.0
+  },
+  "31322": {
+   "sold": 243,
+   "med_price": 350000.0,
+   "med_dom": 75.0
+  },
+  "31405": {
+   "sold": 237,
+   "med_price": 420000.0,
+   "med_dom": 53.0
+  },
+  "31407": {
+   "sold": 202,
+   "med_price": 326940.0,
+   "med_dom": 77.5
+  },
+  "31302": {
+   "sold": 170,
+   "med_price": 330669.0,
+   "med_dom": 75.5
+  },
+  "31406": {
+   "sold": 169,
+   "med_price": 360000.0,
+   "med_dom": 52.0
+  },
+  "31410": {
+   "sold": 163,
+   "med_price": 419900.0,
+   "med_dom": 49.0
+  },
+  "31404": {
+   "sold": 142,
+   "med_price": 303000.0,
+   "med_dom": 65.5
+  },
+  "31401": {
+   "sold": 131,
+   "med_price": 585000.0,
+   "med_dom": 86.0
+  },
+  "31411": {
+   "sold": 128,
+   "med_price": 847000.0,
+   "med_dom": 52.5
+  },
+  "31328": {
+   "sold": 57,
+   "med_price": 605000.0,
+   "med_dom": 82.0
+  },
+  "31415": {
+   "sold": 41,
+   "med_price": 165000.0,
+   "med_dom": 60.0
+  },
+  "31408": {
+   "sold": 29,
+   "med_price": 249000.0,
+   "med_dom": 37.0
+  }
+ }
+}

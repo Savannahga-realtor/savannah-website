@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/png" sizes="96x96" href="jb-logo-96.png">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="jb-logo-180.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Thank You — John Blanton | Savannah Real Estate</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --moss:#3D4F2E;
+  --gold:#B8935A;
+  --gold-lt:#D4AA6E;
+  --terra:#C4714A;
+  --sand:#F2EAD8;
+  --sand-dk:#E0D0B8;
+  --cream:#F7F3EC;
+  --rule:#D0C4B0;
+  --muted:#6B5E50;
+  --charcoal:#2C2420;
+  --white:#ffffff;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  background:#F2EAD8;
+  font-family:'Cormorant Garamond',Georgia,serif;
+  color:#2C2420;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+}
+.back-bar{
+  background:#1a1a1a;
+  padding:12px 24px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.back-btn{
+  font-family:'Jost',sans-serif;
+  font-size:11px;
+  font-weight:500;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:rgba(255,255,255,.7);
+  background:none;
+  border:1px solid rgba(255,255,255,.2);
+  padding:8px 18px;
+  cursor:pointer;
+}
+.back-btn:hover{background:rgba(255,255,255,.08);color:#fff}
+.back-name{
+  font-family:'Playfair Display',serif;
+  font-size:14px;
+  font-style:italic;
+  color:rgba(255,255,255,.4);
+}
+main{
+  flex:1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:60px 24px;
+}
+.card{
+  background:#FFFFFF;
+  border:1px solid #E0D0B8;
+  border-top:4px solid #3D4F2E;
+  box-shadow:0 4px 30px rgba(44,36,32,.08);
+  max-width:600px;
+  width:100%;
+  padding:56px 48px;
+  text-align:center;
+}
+.icon{
+  font-size:64px;
+  line-height:1;
+  margin-bottom:24px;
+}
+.eyebrow{
+  font-family:'Jost',sans-serif;
+  font-size:10px;
+  font-weight:600;
+  letter-spacing:.4em;
+  text-transform:uppercase;
+  color:#B8935A;
+  margin-bottom:12px;
+}
+h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(30px,5vw,42px);
+  font-weight:700;
+  color:#3D4F2E;
+  line-height:1.1;
+  margin-bottom:16px;
+}
+h1 em{font-style:italic;color:#C4714A}
+.lead{
+  font-size:19px;
+  line-height:1.75;
+  color:#2C2420;
+  margin-bottom:14px;
+}
+.sub{
+  font-size:16px;
+  line-height:1.7;
+  color:#6B5E50;
+  font-style:italic;
+  margin-bottom:32px;
+}
+.divider{
+  width:60px;
+  height:1px;
+  background:#B8935A;
+  margin:0 auto 32px;
+}
+.contact-label{
+  font-family:'Jost',sans-serif;
+  font-size:10px;
+  font-weight:600;
+  letter-spacing:.3em;
+  text-transform:uppercase;
+  color:#6B5E50;
+  margin-bottom:10px;
+}
+.phone{
+  font-family:'Playfair Display',serif;
+  font-size:32px;
+  font-weight:700;
+  color:#3D4F2E;
+  text-decoration:none;
+  display:block;
+  margin-bottom:6px;
+}
+.phone:hover{color:#C4714A}
+.email{
+  font-family:'Jost',sans-serif;
+  font-size:14px;
+  color:#6B5E50;
+  text-decoration:none;
+}
+.email:hover{color:#3D4F2E}
+.actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  justify-content:center;
+  margin-top:36px;
+  padding-top:32px;
+  border-top:1px solid #F2EAD8;
+}
+.btn{
+  font-family:'Jost',sans-serif;
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  padding:13px 26px;
+  text-decoration:none;
+  border:1.5px solid #3D4F2E;
+  color:#3D4F2E;
+  background:transparent;
+  transition:all .2s;
+}
+.btn:hover{background:#3D4F2E;color:#D4AA6E}
+.btn.primary{background:#3D4F2E;color:#D4AA6E}
+.btn.primary:hover{background:#2A3820;border-color:#2A3820}
+@media(max-width:560px){
+  .card{padding:40px 24px}
+  .actions{flex-direction:column}
+  .btn{width:100%}
+}
+</style>
+</head>
+<body>
+
+<div class="back-bar">
+  <button class="back-btn" onclick="window.location.href='index.html'">← Back to Home</button>
+  <span class="back-name">John Blanton · Corcoran Austin Hill Realty</span>
+</div>
+
+<main>
+  <div class="card">
+    <div class="icon">🏡</div>
+    <div class="eyebrow">Request Received</div>
+    <h1>Thank you — I'll be<br><em>in touch soon</em></h1>
+    <p class="lead">Your home valuation request came through. I typically respond within 24 hours — often the same day — with a detailed market analysis specific to your home and neighborhood.</p>
+    <p class="sub">No obligation, no pressure. Just honest numbers from someone who knows Savannah.</p>
+
+    <div class="divider"></div>
+
+    <div class="contact-label">Need something sooner?</div>
+    <a href="tel:9126671129" class="phone">912-667-1129</a>
+    <a href="mailto:john@austinhillrealty.com" class="email">john@austinhillrealty.com</a>
+
+    <div class="actions">
+      <a href="index.html" class="btn primary">← Back to Home</a>
+      <a href="Savannah-Sellers-Guide.html" class="btn">Read the Seller's Guide</a>
+      <a href="Recently-Sold.html" class="btn">See Recent Sales</a>
+    </div>
+  </div>
+</main>
+
+</body>
+</html>

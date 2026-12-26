@@ -1,0 +1,4 @@
+# Netlify publishes the ready-made site in site/. There is no build step on Netlify:
+# pages are built in advance with the scripts in scripts/ and committed.
+[build]
+  publish = "site"

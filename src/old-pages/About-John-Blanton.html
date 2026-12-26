@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<link rel="icon" type="image/png" sizes="96x96" href="jb-logo-96.png">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="jb-logo-180.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Meet John Blanton — Savannah native, Corcoran Austin Hill Realty agent, grandson of Mayor John Rousakis. Finance background, client-first approach.">
+<title>About John Blanton — Savannah Real Estate Agent | Corcoran Austin Hill Realty</title>
+<style>
+:root{--moss:#3D4F2E;--gold:#B8935A;--gold-lt:#D4AA6E;--terra:#C4714A;--sand:#F2EAD8;--sand-dk:#E0D0B8;--cream:#F7F3EC;--rule:#D0C4B0;--muted:#6B5E50;--charcoal:#2C2420;--white:#fff}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--sand);font-family:'Playfair Display',serif;color:var(--charcoal)}
+.back-bar{position:sticky;top:0;z-index:200;background:#2C2420;padding:12px 24px;display:flex;align-items:center;justify-content:space-between}
+.back-btn{font-family:'Jost',sans-serif;font-size:11px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.7);background:none;border:1px solid rgba(255,255,255,.2);padding:8px 18px;cursor:pointer;transition:all .2s}
+.back-btn:hover{background:rgba(255,255,255,.08);color:#fff}
+.back-name{font-family:'Playfair Display',serif;font-size:14px;font-style:italic;color:rgba(255,255,255,.4)}
+
+/* HERO */
+.hero{background:var(--moss);padding:56px 32px 48px;text-align:center}
+.hero-eye{font-family:'Jost',sans-serif;font-size:10px;letter-spacing:.4em;text-transform:uppercase;color:var(--gold-lt);margin-bottom:14px}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(38px,6vw,64px);font-weight:900;color:var(--cream);line-height:.95;letter-spacing:-.02em}
+.hero h1 em{font-style:italic;color:var(--gold-lt)}
+.hero-sub{font-size:17px;font-style:italic;color:rgba(247,243,236,.6);margin-top:10px}
+
+/* MAIN */
+main{max-width:900px;margin:0 auto;padding:52px 24px 80px}
+
+/* INTRO SECTION */
+.intro{display:grid;grid-template-columns:280px 1fr;gap:48px;align-items:start;margin-bottom:52px}
+@media(max-width:700px){.intro{grid-template-columns:1fr}.photo-col{text-align:center}}
+.photo-wrap{position:relative}
+.photo-wrap img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block}
+.photo-badge{position:absolute;bottom:-1px;left:0;right:0;background:var(--moss);padding:12px 16px;text-align:center}
+.photo-badge-name{font-family:'Playfair Display',serif;font-size:18px;font-style:italic;color:var(--cream)}
+.photo-badge-title{font-family:'Jost',sans-serif;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-lt);margin-top:3px}
+
+.intro-text{}
+.intro-eyebrow{font-family:'Jost',sans-serif;font-size:9px;font-weight:600;letter-spacing:.4em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+.intro-heading{font-family:'Playfair Display',serif;font-size:clamp(28px,4vw,42px);font-weight:700;color:var(--moss);line-height:1.05;margin-bottom:20px}
+.intro-heading em{font-style:italic}
+.intro-body p{font-size:17px;line-height:1.8;color:var(--charcoal);margin-bottom:16px}
+.intro-body p:last-child{margin-bottom:0}
+
+/* STATS ROW */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:52px}
+@media(max-width:600px){.stats{grid-template-columns:1fr !important}}
+.stat-card{background:var(--white);border:1px solid var(--rule);padding:20px 16px;text-align:center}
+.stat-val{font-family:'Playfair Display',serif;font-size:32px;font-weight:700;color:var(--moss);line-height:1}
+.stat-label{font-family:'Jost',sans-serif;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+
+/* DIVIDER */
+.divider{height:1px;background:var(--rule);margin:48px 0}
+
+/* VALUES */
+.values{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:52px}
+@media(max-width:680px){.values{grid-template-columns:1fr}}
+.value-card{background:var(--white);border:1px solid var(--rule);padding:28px 24px}
+.value-icon{font-size:28px;margin-bottom:12px}
+.value-title{font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:var(--charcoal);margin-bottom:8px}
+.value-body{font-size:15px;line-height:1.7;color:var(--muted)}
+
+/* REVIEWS */
+.reviews{margin-bottom:52px}
+.section-eye{font-family:'Jost',sans-serif;font-size:9px;font-weight:600;letter-spacing:.4em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(24px,3.5vw,36px);font-weight:700;color:var(--moss);margin-bottom:24px}
+.reviews-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:640px){.reviews-grid{grid-template-columns:1fr}}
+.review-card{background:var(--white);border:1px solid var(--rule);padding:24px}
+.review-stars{color:var(--gold);font-size:16px;letter-spacing:2px;margin-bottom:10px}
+.review-text{font-size:15px;font-style:italic;line-height:1.7;color:var(--charcoal);margin-bottom:14px}
+.review-author{font-family:'Jost',sans-serif;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.review-date{font-family:'Jost',sans-serif;font-size:10px;color:var(--muted);margin-top:2px}
+.review-source{font-family:'Jost',sans-serif;font-size:10px;color:var(--gold);margin-top:2px}
+
+/* PERSONAL */
+.personal{background:var(--white);border:1px solid var(--rule);padding:36px;margin-bottom:0}
+.personal-inner{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+@media(max-width:600px){.personal-inner{grid-template-columns:1fr}}
+.personal-item{display:flex;align-items:flex-start;gap:14px}
+.personal-ico{font-size:24px;flex-shrink:0;margin-top:2px}
+.personal-text strong{font-family:'Jost',sans-serif;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--charcoal);display:block;margin-bottom:4px}
+.personal-text span{font-size:15px;color:var(--muted)}
+
+/* CTA */
+.cta-box{background:var(--moss);padding:44px;text-align:center;margin-top:48px}
+.cta-box h3{font-family:'Playfair Display',serif;font-size:28px;font-style:italic;color:var(--cream);margin-bottom:8px}
+.cta-box p{font-size:16px;color:rgba(247,243,236,.6);font-style:italic;margin-bottom:28px}
+.cta-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:16px}
+.cta-btn{font-family:'Jost',sans-serif;font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;padding:14px 32px;border:1.5px solid var(--gold-lt);color:var(--gold-lt);background:transparent;cursor:pointer;text-decoration:none;transition:all .2s}
+.cta-btn:hover,.cta-btn.primary{background:var(--gold);border-color:var(--gold);color:var(--moss)}
+</style>
+</head>
+<body>
+
+<div class="back-bar">
+  <button class="back-btn" onclick="window.location.href='index.html'">← Back</button>
+  <span class="back-name">John Blanton · Corcoran Austin Hill Realty</span>
+</div>
+
+<div class="hero">
+  <div class="hero-eye">Savannah Native · Real Estate Agent</div>
+  <h1>Meet<br><em>John Blanton</em></h1>
+  <p class="hero-sub">Corcoran Austin Hill Realty · Savannah, Georgia</p>
+</div>
+
+<main>
+
+  <!-- INTRO -->
+  <div class="intro">
+    <div class="photo-col">
+      <div class="photo-wrap">
+        <img src="john-blanton-headshot.png" alt="John Blanton — Savannah Real Estate Agent">
+        <div class="photo-badge">
+          <div class="photo-badge-name">John Blanton</div>
+          <div class="photo-badge-title">Corcoran Austin Hill Realty</div>
+        </div>
+      </div>
+    </div>
+    <div class="intro-text">
+      <div class="intro-eyebrow">About John</div>
+      <h2 class="intro-heading">A Savannah native who <em>loves this city</em></h2>
+      <div class="intro-body">
+        <p>A Savannah native with deep family ties to the city, John Blanton brings a heartfelt, client-centered approach to real estate. After spending seven years in Chicago, John returned home to the Hostess City, where his love for Savannah was first instilled by his grandfather, John Rousakis, Savannah's first Greek mayor, who served the city for over 20 years. John's pride in his Greek heritage and his strong sense of community are the cornerstones of his personal and professional life.</p>
+        <p>Real estate runs in John's blood. With a mother and sister in real estate and a father who built custom homes, it was only natural that John would follow in their footsteps. After all, John has been helping his mom show houses since he was a kid! After earning a Finance degree from the University of Mississippi and building a successful career in corporate risk management, John combines his financial expertise, analytical mindset, and passion for helping others to guide clients through the home buying and selling process with confidence and clarity.</p>
+        <p>John believes real estate is more than just transactions, it's about people, relationships, and finding a true sense of home. Known for his genuine care and thoughtful communication, he always puts his clients' needs first and works tirelessly to deliver results that feel right for each individual or family.</p>
+        <p>John lives on Savannah's Southside with his husband, Bobby, a Gulfstream Aerospace employee, their daughter, Nile, and their two dachshunds, Gus and Roscoe. In July 2026, John and Bobby welcomed Nile into their family through adoption, fulfilling their dream of becoming fathers. Becoming a dad has made John's appreciation for home, family, and community even more meaningful, reinforcing the values he brings to every client relationship. When he's not working, John enjoys spending time with his family, exploring Savannah's local dining scene, entertaining friends, gardening, and soaking in the beauty and charm of the city he calls home.</p>
+        <p>John is proud to represent the city that shaped him and now, the city where he and Bobby are raising their daughter. He looks forward to sharing the same love, hospitality, and sense of belonging that Savannah has always given him.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats" style="grid-template-columns:repeat(3,1fr)">
+    <div class="stat-card">
+      <div class="stat-val">5.0 ★</div>
+      <div class="stat-label">Zillow Rating</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-val">Savannah</div>
+      <div class="stat-label">Native &amp; Local Expert</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-val">Corcoran</div>
+      <div class="stat-label">Austin Hill Realty</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- VALUES -->
+  <div class="section-eye" style="margin-bottom:8px">What I Stand For</div>
+  <div class="section-title">How I work with clients</div>
+  <div class="values">
+    <div class="value-card">
+      <div class="value-icon">🤝</div>
+      <div class="value-title">Relationships First</div>
+      <div class="value-body">Every client is a person with a unique story, not a transaction. I take the time to understand what you actually need — and I'm honest even when it's not what you want to hear.</div>
+    </div>
+    <div class="value-card">
+      <div class="value-icon">📊</div>
+      <div class="value-title">Financial Clarity</div>
+      <div class="value-body">My Finance background means I break down the numbers — mortgage payments, closing costs, net proceeds — so you never feel surprised or confused by what buying or selling actually costs.</div>
+    </div>
+    <div class="value-card">
+      <div class="value-icon">🏙️</div>
+      <div class="value-title">Local Expertise</div>
+      <div class="value-body">I grew up here. I know the squares, the neighborhoods, the flood zones, the restaurants, and the people. That's not something you can get from out-of-town agents on Zillow.</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- REVIEWS -->
+  <div class="reviews">
+    <div class="section-eye">What Clients Say</div>
+    <div class="section-title">Reviews</div>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <div class="review-text">"Working with John was an incredible experience from start to finish. As a first-time homebuyer, I had a lot of questions and wasn't always sure what to expect, but he guided me through every step of the process with patience, professionalism, and expertise."</div>
+        <div class="review-author">Austin Josey</div>
+        <div class="review-date">Bought a single family home · 2025 · Eastside, Savannah</div>
+        <div class="review-source">Zillow · 5.0 ★</div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <div class="review-text">"Working with John was a stellar experience. Managing a cross-country move to Savannah requires a lot of trust in your local real estate agent, and John exceeded all my expectations. He organized a great selection of properties to review and guided me to the absolute perfect bungalow."</div>
+        <div class="review-author">Glen Kasper</div>
+        <div class="review-date">Bought a single family home · 2026 · Twickenham, Savannah</div>
+        <div class="review-source">Zillow · 5.0 ★</div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <div class="review-text">"Working with John was such a blessing. I can't thank John enough for everything he's done for me and my family. Buying a home from out of state can be stressful, especially sight unseen — but John made it feel manageable every step of the way."</div>
+        <div class="review-author">Libra Nway</div>
+        <div class="review-date">Bought a single family home · 2025 · Lynhurst/Rivers End, Savannah</div>
+        <div class="review-source">Zillow · 5.0 ★</div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <div class="review-text">"John consistently went above and beyond for us assisting with our purchase. He always kept us informed. His performance was outstanding. I would highly recommend him."</div>
+        <div class="review-author">Bob Diamond</div>
+        <div class="review-date">Bought &amp; sold · 2023 · Savannah, GA</div>
+        <div class="review-source">Zillow · 5.0 ★</div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:24px">
+      <a href="https://www.zillow.com/profile/jtblanto" target="_blank" style="font-family:'Jost',sans-serif;font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--moss);text-decoration:none;border-bottom:1.5px solid var(--gold)">Read all reviews on Zillow ↗</a>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- PERSONAL -->
+  <div class="section-eye" style="margin-bottom:8px">Beyond Real Estate</div>
+  <div class="section-title" style="margin-bottom:24px">A little about John</div>
+  <div class="personal">
+    <div class="personal-inner">
+      <div class="personal-item">
+        <span class="personal-ico">🏠</span>
+        <div class="personal-text"><strong>Home Base</strong><span>Lives on Savannah's Southside with husband Bobby (Gulfstream Aerospace) and their daughter, Nile</span></div>
+      </div>
+      <div class="personal-item">
+        <span class="personal-ico">🐕</span>
+        <div class="personal-text"><strong>The Dogs</strong><span>Gus and Roscoe — two beloved dachshunds who run the household</span></div>
+      </div>
+      <div class="personal-item">
+        <span class="personal-ico">👨‍👨‍👦</span>
+        <div class="personal-text"><strong>Family</strong><span>Welcomed daughter Nile through adoption in July 2026</span></div>
+      </div>
+      <div class="personal-item">
+        <span class="personal-ico">🎓</span>
+        <div class="personal-text"><strong>Education</strong><span>Finance degree, University of Mississippi · Background in corporate risk management</span></div>
+      </div>
+      <div class="personal-item">
+        <span class="personal-ico">🍽️</span>
+        <div class="personal-text"><strong>When Not Working</strong><span>Local dining, entertaining friends, gardening, and soaking in Savannah's beauty</span></div>
+      </div>
+      <div class="personal-item">
+        <span class="personal-ico">🏛️</span>
+        <div class="personal-text"><strong>Heritage</strong><span>Grandson of John Rousakis — Savannah's first Greek mayor, who served the city for over 20 years</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-box">
+    <h3>Ready to work together?</h3>
+    <p>Whether you're buying, selling, or just exploring — I'd love to talk.</p>
+    <div class="cta-btns">
+      <a href="tel:9126671129" class="cta-btn primary">📞 Call 912-667-1129</a>
+      <a href="mailto:john@austinhillrealty.com" class="cta-btn">✉ Send an Email</a>
+      <a href="https://www.zillow.com/profile/jtblanto" target="_blank" class="cta-btn">★ See Zillow Reviews</a>
+    </div>
+  </div>
+
+</main>
+
+<!-- Sticky contact -->
+<div style="position:fixed;bottom:20px;right:20px;z-index:999">
+  <a href="tel:9126671129" style="display:flex;align-items:center;gap:10px;background:var(--moss);color:var(--gold-lt);font-family:'Jost',sans-serif;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:14px 20px;text-decoration:none;box-shadow:0 4px 20px rgba(0,0,0,.25)">📞 Call John</a>
+</div>
+</body>
+</html>

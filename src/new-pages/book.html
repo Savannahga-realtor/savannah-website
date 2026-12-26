@@ -1,0 +1,118 @@
+<!-- Hidden copy of the form so Netlify registers every field at deploy time -->
+<form name="book-a-call" netlify netlify-honeypot="bot-field" hidden>
+  <input type="text" name="topic"><input type="text" name="call_type"><input type="text" name="preferred_date"><input type="text" name="preferred_time">
+  <input type="text" name="name"><input type="tel" name="phone"><input type="email" name="email"><textarea name="notes"></textarea><input type="text" name="bot-field">
+</form>
+
+<div class="wrap bk">
+  <div class="bk-card up" id="bkCard">
+    <div id="bkFormWrap">
+      <h2>Pick a time</h2>
+      <p class="sub">Tell me what you’d like to talk about and when works for you. I’ll text or email to confirm, usually the same day.</p>
+      <form name="book-a-call" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="bkForm" novalidate>
+        <input type="hidden" name="form-name" value="book-a-call">
+        <p class="vh-hp"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+
+        <fieldset>
+          <legend>What’s on your mind? <span class="req">*</span></legend>
+          <div class="pills">
+            <label class="pill"><input type="radio" name="topic" value="Buying" required><span>Buying</span></label>
+            <label class="pill"><input type="radio" name="topic" value="Selling"><span>Selling</span></label>
+            <label class="pill"><input type="radio" name="topic" value="Home value"><span>What’s my home worth?</span></label>
+            <label class="pill"><input type="radio" name="topic" value="Moving to Savannah"><span>Moving to Savannah</span></label>
+            <label class="pill"><input type="radio" name="topic" value="Flood, insurance or taxes"><span>Flood, insurance or taxes</span></label>
+            <label class="pill"><input type="radio" name="topic" value="Something else"><span>Something else</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>How should we talk?</legend>
+          <div class="pills">
+            <label class="pill"><input type="radio" name="call_type" value="Phone call" checked><span>Phone call</span></label>
+            <label class="pill"><input type="radio" name="call_type" value="Video call"><span>Video call</span></label>
+            <label class="pill"><input type="radio" name="call_type" value="Coffee in person"><span>Coffee in person</span></label>
+          </div>
+        </fieldset>
+
+        <div class="row2">
+          <div class="f"><label class="l" for="bkDate">Preferred day <span class="req">*</span></label><input type="date" id="bkDate" name="preferred_date" required></div>
+          <div class="f"><label class="l" for="bkTime">Preferred time <span class="req">*</span></label>
+            <select id="bkTime" name="preferred_time" required>
+              <option value="">Choose a time</option>
+              <option>Morning, 9 to 12</option>
+              <option>Midday, 12 to 2</option>
+              <option>Afternoon, 2 to 5</option>
+              <option>Evening, 5 to 7</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="f"><label class="l" for="bkName">Your name <span class="req">*</span></label><input type="text" id="bkName" name="name" autocomplete="name" placeholder="First and last name" required></div>
+        <div class="row2">
+          <div class="f"><label class="l" for="bkPhone">Phone <span class="req">*</span></label><input type="tel" id="bkPhone" name="phone" autocomplete="tel" placeholder="(912) 000-0000" required></div>
+          <div class="f"><label class="l" for="bkEmail">Email</label><input type="email" id="bkEmail" name="email" autocomplete="email" placeholder="you@email.com"></div>
+        </div>
+        <div class="f"><label class="l" for="bkNotes">Anything I should know?</label><textarea id="bkNotes" name="notes" placeholder="The neighborhood you’re eyeing, your timeline, a home you’re curious about…"></textarea></div>
+
+        <button class="btn p send" type="submit" id="bkSend"><svg class="ic"><use href="#i-cal"/></svg>Request this time</button>
+        <div class="err" id="bkErr" role="alert"></div>
+        <p class="fine">Your information is never shared or sold. Free and no obligation.</p>
+      </form>
+    </div>
+    <div class="ok" id="bkOk" role="status" tabindex="-1">
+      <p class="g-kicker">Request received</p>
+      <h2>Thank you. Talk soon.</h2>
+      <p>I’ll text or email to confirm your time, usually the same day. If it’s urgent, call or text me at <a href="tel:9126671129">912.667.1129</a>.</p>
+      <p><a class="btn" href="index.html" style="margin-top:14px">Back to home</a></p>
+    </div>
+  </div>
+
+  <aside class="bk-side up">
+    <h2>What to expect</h2>
+    <ol>
+      <li>I confirm your time by text or email, usually the same day.</li>
+      <li>We talk for about 15 minutes: your goals, your timeline, and your questions.</li>
+      <li>You leave with clear next steps and no pressure, whether you’re ready now or a year out.</li>
+    </ol>
+    <div class="alt">
+      <p>Rather talk now?</p>
+      <a class="btn" href="tel:9126671129"><svg class="ic"><use href="#i-phone"/></svg>Call 912.667.1129</a>
+      <a class="btn" href="sms:9126671129"><svg class="ic"><use href="#i-phone"/></svg>Text John</a>
+      <a class="btn" href="mailto:john@austinhillrealty.com"><svg class="ic"><use href="#i-mail"/></svg>Email John</a>
+    </div>
+  </aside>
+</div>
+
+<script>
+{
+  const form = document.getElementById('bkForm'), send = document.getElementById('bkSend'), err = document.getElementById('bkErr');
+  const date = document.getElementById('bkDate');
+  const d = new Date(); const pad = n => String(n).padStart(2, '0');
+  date.min = d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+
+  const showErr = html => { err.innerHTML = html; err.style.display = 'block'; };
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    err.style.display = 'none';
+    if (!form.checkValidity()) {
+      const first = form.querySelector(':invalid');
+      showErr('Please fill in the required fields: what’s on your mind, a day and time, your name, and your phone.');
+      if (first) first.focus();
+      return;
+    }
+    const label = send.innerHTML;
+    send.disabled = true; send.textContent = 'Sending…';
+    fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(form)).toString() })
+      .then(res => {
+        if (!res.ok) throw new Error('Status ' + res.status);
+        document.getElementById('bkFormWrap').style.display = 'none';
+        const ok = document.getElementById('bkOk'); ok.style.display = 'block'; ok.focus();
+        document.getElementById('bkCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      })
+      .catch(() => {
+        send.disabled = false; send.innerHTML = label;
+        showErr('Sorry, your request didn’t go through. Please call or text me at <a href="tel:9126671129">912.667.1129</a> or email <a href="mailto:john@austinhillrealty.com">john@austinhillrealty.com</a>.');
+      });
+  });
+}
+</script>
