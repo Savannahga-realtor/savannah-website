@@ -1,136 +1,141 @@
 {
- "as_of": "2026-12-13",
+ "as_of": "2026-12-27",
  "period_days": 180,
- "scope": "Closed residential sales in the Savannah Multi-List (Savannah and Chatham County), from John's MLS export",
- "source": "export",
- "sold": 2056,
- "active": 1786,
- "pending": 393,
- "avg_price": 472496,
- "med_price": 357500,
- "avg_dom": 85.88,
- "med_dom": 63.0,
- "avg_sqft": 2043,
+ "scope": "Closed residential sales in Chatham County, GA, Savannah Multi-List, via SourceRE",
+ "source": "mls",
+ "sold": 1932,
+ "active": 1747,
+ "pending": 390,
+ "avg_price": 471915,
+ "med_price": 355000,
+ "avg_dom": 88,
+ "med_dom": 66,
+ "avg_sqft": 2045,
  "med_sqft": 1821,
- "avg_ppsf": 227.3,
- "med_ppsf": 201.4,
- "sale_to_list": 0.9737,
+ "avg_ppsf": 227,
+ "med_ppsf": 200,
+ "sale_to_list": 0.9699,
  "bands": [
   {
    "label": "Under $250K",
    "min": 0,
    "max": 250000,
-   "count": 318
+   "count": 308
   },
   {
    "label": "$250K \u2013 $350K",
    "min": 250000,
    "max": 350000,
-   "count": 651
+   "count": 615
   },
   {
    "label": "$350K \u2013 $450K",
    "min": 350000,
    "max": 450000,
-   "count": 426
+   "count": 405
   },
   {
    "label": "$450K \u2013 $600K",
    "min": 450000,
    "max": 600000,
-   "count": 264
+   "count": 234
   },
   {
    "label": "$600K \u2013 $800K",
    "min": 600000,
    "max": 800000,
-   "count": 179
+   "count": 159
   },
   {
    "label": "$800K+",
    "min": 800000,
    "max": null,
-   "count": 218
+   "count": 211
   }
  ],
  "types": {
-  "Single Family": 1743,
-  "Townhouse": 197,
-  "Condo": 108
+  "Single Family": 1630,
+  "Townhouse": 189,
+  "Condo": 106
  },
  "beds_sfr": {
-  "0": 2,
-  "1": 1,
-  "2": 94,
-  "3": 893,
-  "4": 551,
-  "5+": 202
+  "0": 1,
+  "1": 3,
+  "2": 90,
+  "3": 825,
+  "4": 520,
+  "5+": 191
  },
  "zips": {
   "31419": {
-   "sold": 332,
-   "med_price": 329000.0,
-   "med_dom": 60.0
+   "sold": 318,
+   "med_price": 330563,
+   "med_dom": 63.5
   },
   "31322": {
-   "sold": 243,
-   "med_price": 350000.0,
-   "med_dom": 75.0
-  },
-  "31405": {
-   "sold": 237,
-   "med_price": 420000.0,
-   "med_dom": 53.0
-  },
-  "31407": {
-   "sold": 202,
-   "med_price": 326940.0,
+   "sold": 232,
+   "med_price": 350000,
    "med_dom": 77.5
   },
+  "31405": {
+   "sold": 221,
+   "med_price": 415000,
+   "med_dom": 60
+  },
+  "31407": {
+   "sold": 186,
+   "med_price": 321495,
+   "med_dom": 88
+  },
   "31302": {
-   "sold": 170,
-   "med_price": 330669.0,
+   "sold": 168,
+   "med_price": 329945,
    "med_dom": 75.5
   },
   "31406": {
-   "sold": 169,
-   "med_price": 360000.0,
-   "med_dom": 52.0
+   "sold": 155,
+   "med_price": 360000,
+   "med_dom": 52
   },
   "31410": {
-   "sold": 163,
-   "med_price": 419900.0,
-   "med_dom": 49.0
+   "sold": 148,
+   "med_price": 412500,
+   "med_dom": 49
   },
   "31404": {
-   "sold": 142,
-   "med_price": 303000.0,
-   "med_dom": 65.5
-  },
-  "31401": {
-   "sold": 131,
-   "med_price": 585000.0,
-   "med_dom": 86.0
+   "sold": 133,
+   "med_price": 300000,
+   "med_dom": 64
   },
   "31411": {
-   "sold": 128,
-   "med_price": 847000.0,
-   "med_dom": 52.5
+   "sold": 124,
+   "med_price": 848250,
+   "med_dom": 52
+  },
+  "31401": {
+   "sold": 116,
+   "med_price": 577500,
+   "med_dom": 87
   },
   "31328": {
-   "sold": 57,
-   "med_price": 605000.0,
-   "med_dom": 82.0
+   "sold": 52,
+   "med_price": 612500,
+   "med_dom": 85
   },
   "31415": {
-   "sold": 41,
-   "med_price": 165000.0,
-   "med_dom": 60.0
+   "sold": 37,
+   "med_price": 165000,
+   "med_dom": 59
   },
   "31408": {
-   "sold": 29,
-   "med_price": 249000.0,
-   "med_dom": 37.0
+   "sold": 32,
+   "med_price": 244650,
+   "med_dom": 43.5
+  },
+  "31409": {
+   "sold": 1,
+   "med_price": 240000,
+   "med_dom": 67
   }
  }
 }
