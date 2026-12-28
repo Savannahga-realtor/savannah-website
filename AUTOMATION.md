@@ -40,23 +40,26 @@ Work in a clone of `Savannahga-realtor/savannah-website`. Run `pip install beaut
 ### 1. Period and scope
 
 - `end` = yesterday, `start` = `end` − 179 days, both YYYY-MM-DD. That covers 180 days, inclusive.
-- Every call uses `countyOrParish: "Chatham"`.
+- Every call uses `countyOrParish: "Chatham"` **and** `stateOrProvince: "GA"`. Without the state, the MLS also matches Chatham County, North Carolina (273xx ZIPs).
 - Every sale call uses `propertyType: "Residential"`.
 
 ### 2. MLS calls
 
-Use only the SourceRE tools below, and keep only the totals they return. Never save listing rows or addresses to the repo, a file or anywhere else: the site shows market statistics only. Each run makes about 11 calls, which is roughly 45–50 a month against the plan’s limit of 100 requests per 30 days. Running daily would need about 330, so it stays weekly.
+Use only the SourceRE tools below, and keep only the totals they return. Never save listing rows or addresses to the repo, a file or anywhere else: the site shows market statistics only. Each run makes 10 calls.
 
 | # | Tool and arguments | Gives |
 |---|---|---|
-| A | `property_search_data`: statuses `["Closed"]`, soldAfter start, soldBefore end, groupBy `["postalCode"]`, limit 200 | `data.overall`: sold, average/median close price, average/median days on market, average/median living area, average/median price per sq ft. `data.groups`: per ZIP, count, median close price, median days on market |
+| A | `property_search_data`: statuses `["Closed"]`, soldAfter start, soldBefore end, groupBy `["postalCode"]`, limit 200 | `data.overall`: sold, average/median close price, average list price, average/median days on market, average/median living area, average/median price per sq ft. `data.groups`: per ZIP, count, median close price, median days on market (skip the group with an empty ZIP) |
 | B | Same as A with groupBy `["propertySubType"]` | counts for Single Family Residence, Townhouse, Condominium |
 | C | Same as A with propertySubType `"Single Family Residence"`, groupBy `["bedroomsTotal"]` | single-family sales by bedrooms |
-| D | `real_estate_performance`: subjectType `"market"`, startDate start, endDate end, propertyTypes `["Residential"]`, countyOrParish `"Chatham"`, metrics `["salesCount","saleToListRatio"]` | sale-to-list ratio (×100) |
 | E1–E6 | Same as A with groupBy `["propertyType"]`, once per price range (bounds are inclusive): maxPrice 249999 · 250000–349999 · 350000–449999 · 450000–599999 · 600000–799999 · minPrice 800000 | the total count in each range |
-| F | `property_search_data`: statuses `["Active","Active Under Contract","Pending"]`, propertyType `"Residential"`, countyOrParish `"Chatham"`, groupBy `["standardStatus"]` | active = Active. pending = Active Under Contract + Pending |
+| F | `property_search_data`: statuses `["Active","Active Under Contract","Pending"]`, propertyType `"Residential"`, countyOrParish `"Chatham"`, stateOrProvince `"GA"`, groupBy `["standardStatus"]` | active = Active. pending = Active Under Contract + Pending |
 
-If a result carries `diagnostics.notes` saying the figures are partial or truncated, stop and tell John instead of publishing.
+If a result has `summary.complete` false or `diagnostics.truncated` true, stop and tell John instead of publishing. The notes about sold-date windows costing several upstream requests are normal.
+
+All of A, B, C and E1–E6 use the same filters: statuses `["Closed"]`, soldAfter, soldBefore, propertyType `"Residential"`, countyOrParish `"Chatham"`, stateOrProvince `"GA"`. For E1–E6, read `summary.matchCount`; the price filter applies to the close price on a closed-only search.
+
+There is no call for sale-to-list: it is A's mean close price ÷ A's mean list price (total sale prices ÷ total list prices). `real_estate_performance` has no state filter, so don't use it.
 
 ### 3. Write the figures to `data/market-new.json`
 
@@ -79,7 +82,7 @@ Use exactly this shape. Use the close price for every price, and the close-price
  "med_sqft": <A median living area>,
  "avg_ppsf": <A mean price per sq ft>,
  "med_ppsf": <A median price per sq ft>,
- "sale_to_list": <D saleToListRatio ÷ 100, e.g. 0.974>,
+ "sale_to_list": <A mean close price ÷ A mean list price, 4 decimals, e.g. 0.9699>,
  "bands": [
   {"label": "Under $250K", "min": 0, "max": 250000, "count": <E1>},
   {"label": "$250K – $350K", "min": 250000, "max": 350000, "count": <E2>},
@@ -89,7 +92,7 @@ Use exactly this shape. Use the close price for every price, and the close-price
   {"label": "$800K+", "min": 800000, "max": null, "count": <E6>}
  ],
  "types": {"Single Family": <B>, "Townhouse": <B>, "Condo": <B Condominium>},
- "beds_sfr": {"0": <C>, "1": <C>, "2": <C>, "3": <C>, "4": <C>, "5+": <C: 5 and above, summed>},
+ "beds_sfr": {"0": <C>, "1": <C>, "2": <C>, "3": <C>, "4": <C>, "5+": <C: every bedroomsTotal of 5 or more, summed, including obvious typos like 33>},
  "zips": {"31419": {"sold": <A group count>, "med_price": <A group median close>, "med_dom": <A group median DOM>}, "…": "one entry per five-digit ZIP in A's groups"}
 }
 ```
@@ -126,3 +129,7 @@ If anything fails, it changes nothing and exits with status 1. If it passes, it:
 - Push nothing.
 - Tell John in plain words what happened. For example: the MLS connection's monthly request limit was reached, with the date it resets; or which figure looked wrong.
 - Use `--force` only when John has confirmed that a large change is real.
+
+## Run log
+
+- Dec 28, 2026: first run straight from the MLS, done by hand in chat (figures through Dec 27). 1,932 sales; all checks passed. Lessons now built into the steps above: add the Georgia filter, compute sale-to-list from call A, and skip the empty-ZIP group.
