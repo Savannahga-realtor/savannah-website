@@ -11,12 +11,14 @@ PAGES = [
          eye='Chatham County · City of Savannah · 2026', h1='Chatham County and Savannah property taxes',
          lede='How your bill is figured, the 2026 rates for Chatham County and the City of Savannah, the exemptions that lower it, and the taxes you’ll see at closing.',
          title='Chatham County Property Taxes Explained | John Blanton',
-         desc='2026 millage rates, a worked example on a $400,000 home, and how to file for homestead and Stephens-Day exemptions by April 1.', toc=True),
+         desc='2026 millage rates, a worked example on a $400,000 home, and how to file for homestead and Stephens-Day exemptions by April 1.', toc=True,
+         related=['Savannah-Flood-Insurance-Guide.html','Savannah-Buyers-Guide.html','Savannah-Sellers-Guide.html','Savannah-Real-Estate-Tools.html','Savannah-Buyers-Closing-Checklist.html','Moving-to-Savannah.html']),
     dict(f='Savannah-Flood-Insurance-Guide.html', src='flood.html', img='still-harbor', crumb='Flood and insurance guide',
          eye='Flood zones · Insurance · Storm season', h1='Savannah flood zones and home insurance',
          lede='What buyers and sellers in Savannah should know about flood zones, the new FEMA maps, flood insurance, and storm deductibles, from an agent with a career in corporate risk management and insurance.',
          title='Savannah Flood Zones and Insurance Guide | John Blanton',
-         desc='What FEMA’s November 2026 flood maps mean for Savannah homes, how flood and wind coverage work, and what to check before you make an offer.', toc=True),
+         desc='What FEMA’s November 2026 flood maps mean for Savannah homes, how flood and wind coverage work, and what to check before you make an offer.', toc=True,
+         related=['Savannah-Property-Taxes.html','Savannah-Buyers-Guide.html','Savannah-Sellers-Guide.html','Savannah-Neighborhood-Guide.html','Savannah-Real-Estate-Tools.html','Moving-to-Savannah.html']),
     dict(f='Moving-to-Savannah.html', src='moving.html', img='still-skyline', crumb='Moving to Savannah',
          eye='Relocation guide · Savannah and Chatham County', h1='Moving to Savannah, Georgia',
          lede='Where to live, what it costs, where the jobs are, and what to take care of in your first 30 days, from a Savannah native who helps people relocate here.',
@@ -88,6 +90,7 @@ def page(p):
 </div></section>
 <main id="main">
 {body}
+{('<div class="wrap related-wrap">' + B.related_html(p['related']) + '</div>') if p.get('related') else ''}
 </main>
 {B.FOOTER}
 {B.FCALL}
