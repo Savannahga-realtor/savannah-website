@@ -1,5 +1,5 @@
 """Build the new long-form pages (taxes, flood and insurance, moving to Savannah, book a call) in the shared design."""
-import sys, os
+import sys, os, re
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_pages as B
 
@@ -10,17 +10,17 @@ PAGES = [
     dict(f='Savannah-Property-Taxes.html', src='taxes.html', img='still-rooftops', crumb='Property taxes',
          eye='Chatham County · City of Savannah · 2026', h1='Property taxes in Savannah',
          lede='How your bill is figured, the 2026 rates for Chatham County and the City of Savannah, the exemptions that lower it, and the taxes you’ll see at closing.',
-         title='Savannah and Chatham County Property Taxes (2026) | John Blanton, REALTOR®',
+         title='Savannah and Chatham County Property Taxes | John Blanton',
          desc='2026 property tax rates for Chatham County and the City of Savannah, how bills are calculated, homestead and Stephens-Day exemptions, due dates, appeals, and taxes at closing.', toc=True),
     dict(f='Savannah-Flood-Insurance-Guide.html', src='flood.html', img='still-harbor', crumb='Flood and insurance guide',
-         eye='Flood zones · Insurance · Storm season', h1='Flood and insurance guide',
+         eye='Flood zones · Insurance · Storm season', h1='Savannah flood zones and insurance',
          lede='What buyers and sellers in Savannah should know about flood zones, the new FEMA maps, flood insurance, and storm deductibles, from an agent with a career in corporate risk management and insurance.',
-         title='Savannah Flood Zones and Home Insurance Guide | John Blanton, REALTOR®',
+         title='Savannah Flood Zones and Insurance Guide | John Blanton',
          desc='A plain-English guide to flood zones, the November 2026 FEMA flood maps, flood insurance, hurricane deductibles, and insurance checklists for buying or selling a home in Savannah and Chatham County.', toc=True),
     dict(f='Moving-to-Savannah.html', src='moving.html', img='still-skyline', crumb='Moving to Savannah',
          eye='Relocation guide · Savannah and Chatham County', h1='Moving to Savannah',
          lede='Where to live, what it costs, where the jobs are, and what to take care of in your first 30 days, from a Savannah native who helps people relocate here.',
-         title='Moving to Savannah, GA: Relocation Guide (2026) | John Blanton, REALTOR®',
+         title='Moving to Savannah, GA: 2026 Relocation Guide | John Blanton',
          desc='Thinking about moving to Savannah, Georgia? Compare neighborhoods and home prices, see what taxes and insurance cost, learn about jobs, schools, and storm season, and get a first-30-days checklist for new Georgia residents.', toc=True),
     dict(f='Search-Homes.html', src='search.html', img='still-river', crumb='Search homes',
          eye='Live MLS search · Savannah and the coast', h1='Search homes for sale',
@@ -32,6 +32,11 @@ PAGES = [
          lede='Buying, selling, or just curious? Pick a time that works for you.',
          title='Book a Call | John Blanton, Savannah REALTOR®',
          desc='Book a free 15-minute call with John Blanton, REALTOR® with Corcoran Austin Hill Realty in Savannah, GA.'),
+    dict(f='404.html', src='404.html', img='still-river', crumb='Page not found',
+         eye='Error 404', h1='That page isn’t here',
+         lede='The address may have a typo, or the page may have moved. These are the pages people look for most.',
+         title='Page Not Found | John Blanton, Savannah REALTOR®',
+         desc='This page could not be found on savannahga-realtor.com.', noindex=True),
 ]
 
 TOC_JS = '''<script>
@@ -50,6 +55,7 @@ TOC_JS = '''<script>
 def page(p):
     body = B.market.fill(open(SRC + p['src']).read())   # 180-day figures from data/market.json
     og_desc = p['desc'].replace('"', '&quot;')
+    canon = '<meta name="robots" content="noindex">' if p.get('noindex') else '<link rel="canonical" href="' + B.SITE_URL + B.url(p['f']) + '">'
     head = f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -58,7 +64,7 @@ def page(p):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{p['title']}</title>
 <meta name="description" content="{og_desc}">
-<link rel="canonical" href="{B.SITE_URL + B.url(p['f'])}">
+{canon}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="John Blanton, Savannah REALTOR®">
 <meta property="og:title" content="{p['title']}">
@@ -90,7 +96,11 @@ def page(p):
 </body>
 </html>
 '''
-    open(OUT + B.out_name(p['f']), 'w').write(B.clean_links(B.add_gtag(head)))
+    html = B.clean_links(B.add_gtag(head))
+    if p.get('noindex'):   # served at any missing address, so every local path must start at the site root
+        html = re.sub(r'((?:src|href)=")(?!https?:|/|#|mailto:|tel:|data:)', r'\1/', html)
+        html = html.replace('url(media/', 'url(/media/')
+    open(OUT + B.out_name(p['f']), 'w').write(html)
     print('built', p['f'], len(head))
 
 if __name__ == '__main__':

@@ -116,3 +116,14 @@ input[type=range],input[type=checkbox],input[type=radio]{accent-color:var(--acce
 .nav a.l{white-space:nowrap;padding:10px 9px}
 .nav .call{white-space:nowrap;padding:0 14px}
 @media(max-width:1239px){.nav a.l{display:none}}
+/* related reading (inner pages) */
+.related{margin:56px 0 0;padding-top:32px;border-top:1px solid var(--line);font-family:var(--sans)}
+.related h2{font:400 clamp(24px,1.1rem + 1vw,32px)/1.15 var(--serif);color:#fff;margin:0 0 18px;letter-spacing:0;text-transform:none}
+.related ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:12px}
+.related li{margin:0;padding:0}
+.related li::before{content:none}
+.related a{display:block;height:100%;padding:16px 18px;border:1px solid var(--line);text-decoration:none;color:var(--text);transition:border-color .2s}
+.related a:hover,.related a:focus-visible{border-color:var(--accent)}
+.related b{display:block;font-weight:600;font-size:15px;color:#fff;margin-bottom:4px}
+.related span{display:block;font-size:14px;line-height:1.5;color:var(--soft)}
+.related-wrap{padding-bottom:72px}

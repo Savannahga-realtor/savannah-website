@@ -32,7 +32,7 @@
 <link rel="preload" href="fonts/franklin-300.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"RealEstateAgent","name":"John Blanton","url":"https://savannahga-realtor.com/","image":"https://savannahga-realtor.com/img/john-blanton-portrait.jpg","telephone":"+1-912-667-1129","email":"john@austinhillrealty.com","worksFor":{"@type":"RealEstateAgent","name":"Corcoran Austin Hill Realty","telephone":"+1-912-354-2100","address":{"@type":"PostalAddress","streetAddress":"251 Bull Street","addressLocality":"Savannah","addressRegion":"GA","postalCode":"31401","addressCountry":"US"}},"areaServed":["Savannah, GA","Chatham County, GA","Tybee Island, GA","Wilmington Island, GA","Skidaway Island, GA"],"sameAs":["https://www.zillow.com/profile/jtblanto","https://www.instagram.com/savannahga_realtor/"]}
+{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://savannahga-realtor.com/#site","url":"https://savannahga-realtor.com/","name":"John Blanton, Savannah REALTOR®","publisher":{"@id":"https://savannahga-realtor.com/#john"}},{"@type":"Person","@id":"https://savannahga-realtor.com/#john","name":"John Blanton","alternateName":"John T. Blanton","jobTitle":"REALTOR®","url":"https://savannahga-realtor.com/","image":"https://savannahga-realtor.com/img/john-blanton-portrait.jpg","telephone":"+1-912-667-1129","email":"john@austinhillrealty.com","hasCredential":{"@type":"EducationalOccupationalCredential","credentialCategory":"license","name":"Georgia real estate salesperson license","identifier":"425634","recognizedBy":{"@type":"GovernmentOrganization","name":"Georgia Real Estate Commission"}},"worksFor":{"@type":"RealEstateAgent","name":"Corcoran Austin Hill Realty","telephone":"+1-912-354-2100","address":{"@type":"PostalAddress","streetAddress":"251 Bull Street","addressLocality":"Savannah","addressRegion":"GA","postalCode":"31401","addressCountry":"US"}},"areaServed":["Savannah, GA","Chatham County, GA","Tybee Island, GA","Wilmington Island, GA","Skidaway Island, GA"],"sameAs":["https://www.zillow.com/profile/jtblanto","https://www.instagram.com/savannahga_realtor/"]}]}
 </script>
 <link rel="stylesheet" href="css/site.css">
 <style>
@@ -176,8 +176,8 @@ h1,h2,h3{color:#fff}
 </style>
 <section class="proof" aria-label="At a glance">
   <div class="wrap">
-    <div class="s"><b>5.0<svg class="ic"><use href="#i-star"/></svg></b><span>Zillow rating</span></div>
-    <div class="s"><b>$455K</b><span>Average price of my 14 sales</span></div>
+    <div class="s"><b>5.0<svg class="ic"><use href="#i-star"/></svg></b><span>Zillow rating, 5 reviews</span></div>
+    <div class="s"><b>16</b><span>Closed sales, $6.8M in all</span></div>
     <div class="s"><b>Native</b><span>Born and raised in Savannah</span></div>
     <div class="s"><b>2</b><span>Dachshunds, Gus and Roscoe</span></div>
     <div class="dbam sm-only"><img src="img/corcoran-austin-hill-white.png" alt="Corcoran Austin Hill Realty" width="420" height="171" loading="lazy"></div>
@@ -211,7 +211,7 @@ h1,h2,h3{color:#fff}
       <article class="pcard buy up">
         <svg class="ic"><use href="#i-key"/></svg>
         <h3>Buying in Savannah</h3>
-        <p>An eight-step roadmap, 15 neighborhood profiles, current mortgage rates, and the Savannah quirks worth knowing before you make an offer.</p>
+        <p>An eight-step roadmap, a neighborhood price index, current mortgage rates, and the Savannah quirks worth knowing before you make an offer.</p>
         <ul>
           <li><a href="/search-homes">Search homes for sale<svg class="ic"><use href="#i-arrow"/></svg></a></li>
           <li><a href="/savannah-buyers-guide">Buyer’s guide<svg class="ic"><use href="#i-arrow"/></svg></a></li>
@@ -327,9 +327,14 @@ h1,h2,h3{color:#fff}
   <div class="wrap">
     <div class="head up">
       <h2>What clients say</h2>
-      <div><p>Five-star reviews from buyers and sellers on Zillow.</p><a href="https://www.zillow.com/profile/jtblanto" target="_blank" rel="noopener">Read every review on Zillow<svg class="ic"><use href="#i-out"/></svg></a></div>
+      <div><p>5.0 stars from 5 reviews on Zillow.</p><a href="https://www.zillow.com/profile/jtblanto" target="_blank" rel="noopener">Read every review on Zillow<svg class="ic"><use href="#i-out"/></svg></a></div>
     </div>
-    <div class="rv up" id="rv"></div>
+    <div class="rv up" id="rv">
+      <figure class="rcard"><div class="st" aria-label="5 out of 5 stars"><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg></div><blockquote>“Managing a cross-country move to Savannah requires a lot of trust in your local real estate agent, and John exceeded all my expectations. He organized a great selection of properties to review and guided me to the absolute perfect bungalow.”</blockquote><figcaption><div class="who">Glen Kasper</div><div class="what">Bought a home in Twickenham · 2026 · Zillow</div></figcaption></figure>
+      <figure class="rcard"><div class="st" aria-label="5 out of 5 stars"><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg></div><blockquote>“As a first-time homebuyer, I had a lot of questions and wasn’t always sure what to expect, but he guided me through every step of the process with patience, professionalism, and expertise.”</blockquote><figcaption><div class="who">Austin Josey</div><div class="what">Bought a home on the Eastside · 2025 · Zillow</div></figcaption></figure>
+      <figure class="rcard"><div class="st" aria-label="5 out of 5 stars"><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg></div><blockquote>“Buying a home from out of state can be stressful, especially sight unseen — but John made it feel manageable every step of the way.”</blockquote><figcaption><div class="who">Libra Nway</div><div class="what">Bought a home in Lynhurst/Rivers End · 2025 · Zillow</div></figcaption></figure>
+      <figure class="rcard"><div class="st" aria-label="5 out of 5 stars"><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg></div><blockquote>“John consistently went above and beyond for us assisting with our purchase. He always kept us informed. His performance was outstanding. I would highly recommend him.”</blockquote><figcaption><div class="who">Bob Diamond</div><div class="what">Bought and sold · 2023 · Zillow</div></figcaption></figure>
+    </div>
     <div class="rnav"><button type="button" id="rprev" aria-label="Previous review"><svg class="ic"><use href="#i-arrow"/></svg></button><button type="button" id="rnext" aria-label="Next review"><svg class="ic"><use href="#i-arrow"/></svg></button></div>
   </div>
 </section>
@@ -442,16 +447,6 @@ h1,h2,h3{color:#fff}
 <script src="js/site.js"></script>
 <script>
 {
-  const reviews = [
-    {q:"Managing a cross-country move to Savannah requires a lot of trust in your local real estate agent, and John exceeded all my expectations. He organized a great selection of properties to review and guided me to the absolute perfect bungalow.", n:"Glen Kasper", d:"Bought a home in Twickenham · 2026"},
-    {q:"As a first-time homebuyer, I had a lot of questions and wasn’t always sure what to expect, but he guided me through every step of the process with patience, professionalism, and expertise.", n:"Austin Josey", d:"Bought a home on the Eastside · 2025"},
-    {q:"Buying a home from out of state can be stressful, especially sight unseen — but John made it feel manageable every step of the way.", n:"Libra Nway", d:"Bought a home in Lynhurst/Rivers End · 2025"},
-    {q:"John consistently went above and beyond for us assisting with our purchase. He always kept us informed. His performance was outstanding. I would highly recommend him.", n:"Bob Diamond", d:"Bought and sold · 2023"}
-  ];
-  const star = '<svg class="ic"><use href="#i-star"/></svg>';
-  document.getElementById('rv').innerHTML = reviews.map(r =>
-    `<figure class="rcard"><div class="st" aria-label="5 out of 5 stars">${star.repeat(5)}</div><blockquote>“${r.q}”</blockquote><figcaption><div class="who">${r.n}</div><div class="what">${r.d} · Zillow</div></figcaption></figure>`
-  ).join('');
 
   const tools = [
     {i:'pin',  t:'Neighborhood guide', d:'Where to eat, drink, and live, from downtown to the islands.', h:'/savannah-neighborhood-guide'},

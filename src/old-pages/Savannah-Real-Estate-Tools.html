@@ -1074,7 +1074,7 @@ function calcClosingBuyer() {
   const lenderTotal = origination + prepaidInterest + creditReport + eRecording;
   const titleTotal  = titleInsOwner + titleInsLender + attorneyFees + postClosing +
                       preSettlement + titleBinder + titleCert + titleSearch + icplFee + overnight;
-  const govTotal    = recordingFee + grma + transferTax + intangiblesTax;
+  const govTotal    = recordingFee + grma + intangiblesTax;   // the seller pays the GA transfer tax
   const prepaid     = homeownersIns + propertyTaxEsc;
   const closingTotal = lenderTotal + titleTotal + govTotal + prepaid + fhaMIP + vaFee;
   const totalCash    = down + closingTotal;
@@ -1096,7 +1096,6 @@ function calcClosingBuyer() {
   bd += ccLine('Title Binder + Certification', 245, 245);
   bd += ccLine('Post-Closing Requirements', 390, 390);
   bd += ccLine('Recording Fees + GRMA', 60, 60);
-  bd += ccLine('GA Transfer Tax ($1/$1K)', transferTax, transferTax);
   if (!isCash) bd += ccLine('GA Intangibles Tax (0.3%)', intangiblesTax, intangiblesTax, 'var(--terra)');
   bd += ccLine("Homeowner\'s Insurance (1yr)", homeownersIns * 0.8, homeownersIns * 1.2);
   bd += ccLine('Property Tax Escrow (3–8 mo. depending on close date)', propertyTaxEsc * 0.8, propertyTaxEsc * 2.5);

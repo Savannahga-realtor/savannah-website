@@ -234,45 +234,82 @@ NAV_MATCH = {
 
 PAGES = [
     dict(f='About-John-Blanton.html', img='still-bridge', css='.cta-btn:hover,.cta-btn.primary{background:#D4A574!important;border-color:#D4A574!important;color:#231F20!important}', crumb='About John', eye='Savannah native · REALTOR®', h1='Meet John Blanton',
-         title='About John Blanton | Savannah REALTOR® | Corcoran Austin Hill Realty'),
-    dict(f='Recently-Sold.html', img='still-downtown', crumb='Listings and sales', eye='Proof of performance · Savannah metro', h1='Recently sold and active listings',
-         title='Recently Sold and Active Listings | John Blanton | Corcoran Austin Hill Realty'),
+         title='About John Blanton | Savannah REALTOR®',
+         desc='John Blanton is a Savannah native and REALTOR® with Corcoran Austin Hill Realty: 16 closed sales worth $6.8 million, a finance and risk management background, and Georgia license 425634.',
+         related=['Recently-Sold.html','Book-a-Call.html','Moving-to-Savannah.html','Savannah-Flood-Insurance-Guide.html']),
+    dict(f='Recently-Sold.html', img='still-downtown', crumb='Listings and sales', eye='Closed sales and listings · MLS records', h1='My Savannah sales and listings',
+         title='John Blanton’s Sales and Listings | Savannah REALTOR®',
+         desc='Every closing by John Blanton, REALTOR®: 16 sales worth $6.8 million in Savannah and nearby, with closing dates and the side he represented, plus his current listings.',
+         related=['About-John-Blanton.html','Home-Valuation.html','Savannah-Sellers-Guide.html','Book-a-Call.html']),
     dict(f='Home-Valuation.html', img='still-skyline', css='''
 .field .radio-opt{display:flex;align-items:center;text-transform:none;letter-spacing:0;font-size:15px}
 .field .check-opt{display:flex;align-items:center;text-transform:none;letter-spacing:0;font-size:15px}
 .radio-opt span,.check-opt span{font-size:15px;text-transform:none;letter-spacing:0}
 .radio-opt input,.check-opt input{accent-color:#D4A574;margin:0}
 .submit-btn{background:#fff!important;color:#231F20!important;border:1px solid #fff!important;letter-spacing:.16em}
-.submit-btn:hover{background:#D4A574!important;border-color:#D4A574!important;opacity:1}''', crumb='Home valuation', eye='Free · No obligation · Savannah, GA', h1='What’s my home worth?',
-         title='What’s My Home Worth? Free Savannah Home Valuation | John Blanton'),
+.submit-btn:hover{background:#D4A574!important;border-color:#D4A574!important;opacity:1}''', crumb='Home valuation', eye='Free · No obligation · Savannah, GA', h1='What’s my Savannah home worth?',
+         title='Free Savannah Home Valuation | John Blanton',
+         related=['Savannah-Sellers-Guide.html','Savannah-Market-Overview.html','Savannah-Real-Estate-Tools.html','Savannah-Sellers-Closing-Checklist.html']),
     dict(f='thank-you.html', img='hero-desktop', crumb='Thank you', eye='Request received', h1='Thank you. I’ll be in touch soon.', title='Thank You | John Blanton | Savannah REALTOR®',
          desc='Thank you for requesting a home valuation from John Blanton, Corcoran Austin Hill Realty.'),
-    dict(f='Savannah-Buyers-Guide.html', img='still-river', crumb='Buyer’s guide', eye='Complete home buyer’s guide', h1='Buying in Savannah', xtra='div.stats',
-         title='Savannah Home Buyer’s Guide | John Blanton | Corcoran Austin Hill Realty',
-         desc='A complete guide to buying a home in Savannah, GA: an eight-step roadmap, neighborhood profiles, current market data and mortgage rates, from John Blanton, Corcoran Austin Hill Realty.'),
-    dict(f='Savannah-Sellers-Guide.html', img='still-downtown', crumb='Seller’s guide', eye='Complete home seller’s guide', h1='Selling in Savannah', xtra='div.stats',
-         title='Savannah Home Seller’s Guide | John Blanton | Corcoran Austin Hill Realty',
+    dict(f='Savannah-Buyers-Guide.html', img='still-river', crumb='Buyer’s guide', eye='Complete home buyer’s guide', h1='How to buy a home in Savannah', xtra='div.stats',
+         title='Savannah Home Buyer’s Guide (2026) | John Blanton',
+         related=['Savannah-Neighborhood-Guide.html','Savannah-Property-Taxes.html','Savannah-Flood-Insurance-Guide.html','Moving-to-Savannah.html','Savannah-Buyers-Closing-Checklist.html','Savannah-Real-Estate-Tools.html'],
+         desc='A complete guide to buying a home in Savannah, GA: an eight-step roadmap, a neighborhood index, current market data and mortgage rates, from John Blanton, Corcoran Austin Hill Realty.'),
+    dict(f='Savannah-Sellers-Guide.html', img='still-downtown', crumb='Seller’s guide', eye='Complete home seller’s guide', h1='How to sell a home in Savannah', xtra='div.stats',
+         title='Savannah Home Seller’s Guide (2026) | John Blanton',
+         related=['Home-Valuation.html','Savannah-Market-Overview.html','Savannah-Real-Estate-Tools.html','Savannah-Sellers-Closing-Checklist.html'],
          desc='A complete guide to selling a home in Savannah, GA: pricing strategy, prep projects that pay off, Georgia closing costs and current market data, from John Blanton, Corcoran Austin Hill Realty.'),
-    dict(f='Savannah-Buyers-Closing-Checklist.html', img='still-harbor', crumb='Buyer’s closing checklist', eye='2026 edition · Savannah, Georgia', h1='Buyer’s closing checklist', cover=True,
-         title='Savannah Buyer’s Closing Checklist | John Blanton | Corcoran Austin Hill Realty',
+    dict(f='Savannah-Buyers-Closing-Checklist.html', img='still-harbor', crumb='Buyer’s closing checklist', eye='2026 edition · Savannah, Georgia', h1='Savannah buyer’s closing checklist', cover=True,
+         title='Savannah Buyer’s Closing Checklist | John Blanton',
+         related=['Savannah-Property-Taxes.html','Savannah-Flood-Insurance-Guide.html','Moving-to-Savannah.html','Savannah-Buyers-Guide.html'],
          desc='Everything to do after you close on a Savannah home: utilities, safety, address updates, property tax, homestead exemption and more, from John Blanton, Corcoran Austin Hill Realty.'),
-    dict(f='Savannah-Sellers-Closing-Checklist.html', img='still-rooftops', crumb='Seller’s closing checklist', eye='2026 edition · Savannah, Georgia', h1='Seller’s closing checklist', cover=True,
-         title='Savannah Seller’s Closing Checklist | John Blanton | Corcoran Austin Hill Realty'),
+    dict(f='Savannah-Sellers-Closing-Checklist.html', img='still-rooftops', crumb='Seller’s closing checklist', eye='2026 edition · Savannah, Georgia', h1='Savannah seller’s closing checklist', cover=True,
+         title='Savannah Seller’s Closing Checklist | John Blanton',
+         related=['Savannah-Property-Taxes.html','Savannah-Sellers-Guide.html','Savannah-Market-Overview.html','Home-Valuation.html']),
     dict(f='Savannah-Neighborhood-Guide.html', img='still-skyline', map=True, css=".hmap{margin:0 0 40px}.hmap-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 24px;margin-bottom:14px}.hmap-head h2{font-family:'Caslon',serif;font-weight:400;font-size:clamp(26px,1.2rem + 1vw,34px);line-height:1.1;color:#FFFFFF;margin:0}.hmap-head p{font-size:14px;color:#B8AEA8;margin:0}.hmap-box{position:relative;height:clamp(340px,56vh,500px);border:1px solid rgba(255,255,255,.13);background:#131011}#hoodMap{position:absolute;inset:0;background:#131011;font-family:'Franklin',sans-serif}#hoodMap .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.9) contrast(.9) saturate(.35)}.hm-pin{display:grid;place-items:center}.hm-pin span{width:14px;height:14px;border-radius:50%;background:#D4A574;border:2px solid #131011;box-shadow:0 0 0 3px rgba(212,165,116,.3);transition:transform .2s}.hm-pin:hover span,.hm-pin:focus span,.hm-pin.on span{transform:scale(1.45)}.hm-pin:focus{outline:none}.hm-pin:focus-visible span{box-shadow:0 0 0 3px #FFFFFF}#hoodMap .leaflet-popup-content-wrapper,#hoodMap .leaflet-popup-tip{background:#1A1718;color:#EFE9E4;box-shadow:0 10px 30px rgba(0,0,0,.5)}#hoodMap .leaflet-popup-content-wrapper{border-radius:2px;border:1px solid rgba(255,255,255,.13)}#hoodMap .leaflet-popup-content{margin:16px 20px;font-size:14px;line-height:1.5}#hoodMap a.leaflet-popup-close-button{color:#B8AEA8}.hm-zip{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#D4A574;margin:0 0 6px!important}.hm-name{font-family:'Caslon',serif;font-weight:400;font-size:21px;line-height:1.15;color:#FFFFFF;margin:0 0 4px}.hm-price{font-size:14px;color:#B8AEA8;margin:0 0 12px!important}#hoodMap a.hm-go{color:#D4A574;font-size:13px;font-weight:600;text-decoration:none;border-bottom:1px solid rgba(212,165,116,.5)}#hoodMap .leaflet-tooltip{background:#1A1718;color:#FFFFFF;border:1px solid rgba(255,255,255,.13);border-radius:2px;box-shadow:none;font-size:13px;padding:5px 9px}#hoodMap .leaflet-tooltip-top:before{border-top-color:#1A1718}#hoodMap .leaflet-bar{border:1px solid rgba(255,255,255,.13);box-shadow:none}#hoodMap .leaflet-bar a,#hoodMap .leaflet-bar a:hover{background:#1A1718;color:#EFE9E4;border-bottom-color:rgba(255,255,255,.13)}#hoodMap .leaflet-control-attribution{background:rgba(19,16,17,.8);color:#B8AEA8}#hoodMap .leaflet-control-attribution a{color:#EFE9E4}.map-btn{display:inline-flex;align-items:center;gap:6px;min-height:36px;margin-top:12px;padding:0 14px;background:transparent;border:1px solid rgba(255,255,255,.13);border-radius:18px;color:#D4A574;font-family:'Franklin',sans-serif;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}.map-btn:hover,.map-btn:focus-visible{border-color:#D4A574}.map-btn .ic{width:15px;height:15px}.hood-card{scroll-margin-top:calc(var(--hh) + 84px)}.hood-card.flash{box-shadow:0 0 0 2px #D4A574}@media(max-width:680px){.filter-bar{top:var(--hh)}.hmap-box{height:360px}}", crumb='Neighborhood guide', eye='Local’s guide · 2026', h1='Savannah neighborhood guide',
-         title='Savannah Neighborhood Guide | John Blanton | Corcoran Austin Hill Realty',
-         desc='A local’s guide to Savannah neighborhoods, from downtown to the islands: where to eat, drink and what makes each area special, from John Blanton, Corcoran Austin Hill Realty.'),
-    dict(f='Savannah-Market-Overview.html', img='still-bridge', live=True, css='.bar-fill{background:#4A403E!important}.bar-fill[style*="width:100%"]{background:#D4A574!important}.bar-fill[style*="width:100%"] .bar-count{color:#231F20!important}', crumb='Market overview', eye='Last 180 days · Chatham County', h1='Market overview', xtra='div.report-date',
-         title='Savannah Real Estate Market Overview | John Blanton | Corcoran Austin Hill Realty',
+         title='Savannah Neighborhood Guide | John Blanton',
+         desc='A local’s guide to 16 Savannah-area neighborhoods, from downtown to the islands: home styles, price ranges, flood notes, and where to eat and drink, from John Blanton, Corcoran Austin Hill Realty.',
+         related=['Savannah-Buyers-Guide.html','Savannah-Market-Overview.html','Savannah-Flood-Insurance-Guide.html','Moving-to-Savannah.html']),
+    dict(f='Savannah-Market-Overview.html', img='still-bridge', live=True, css='.bar-fill{background:#4A403E!important}.bar-fill[style*="width:100%"]{background:#D4A574!important}.bar-fill[style*="width:100%"] .bar-count{color:#231F20!important}', crumb='Market overview', eye='Last 180 days · Chatham County', h1='Savannah real estate market overview', xtra='div.report-date',
+         title='Savannah Real Estate Market: Last 180 Days | John Blanton',
+         related=['Savannah-Neighborhood-Guide.html','Savannah-Buyers-Guide.html','Savannah-Sellers-Guide.html','Home-Valuation.html'],
          desc='Savannah and Chatham County real estate market data: live monthly MLS charts updated nightly, plus the last 180 days of sale prices, days on market, sale-to-list ratio, inventory and prices by ZIP code.'),
-    dict(f='Savannah-Real-Estate-Tools.html', img='hero-desktop', css='.hint a{color:#D4A574;text-underline-offset:2px}#p-bc-seller[style*="#131011"],#p-bc-buyer[style*="#131011"]{background:#D4A574!important;color:#231F20!important}.slider-wrap input[type=range]{height:4px!important;padding:0!important;border:0!important;background:#4A403E!important;box-shadow:none!important}.slider-wrap input[type=range]::-webkit-slider-thumb{background:#D4A574!important;border:0!important}.slider-wrap input[type=range]::-moz-range-thumb{background:#D4A574;border:0;width:20px;height:20px;border-radius:50%}@media(max-width:900px){.tab-nav{justify-content:flex-start!important;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}.tab-nav::-webkit-scrollbar{display:none}.tab-btn{flex:none!important}}', crumb='Calculators', eye='Free tools · Savannah, Georgia · 2026', h1='Real estate calculators',
-         title='Savannah Real Estate Calculators | John Blanton | Corcoran Austin Hill Realty',
+    dict(f='Savannah-Real-Estate-Tools.html', img='hero-desktop', css='.hint a{color:#D4A574;text-underline-offset:2px}#p-bc-seller[style*="#131011"],#p-bc-buyer[style*="#131011"]{background:#D4A574!important;color:#231F20!important}.slider-wrap input[type=range]{height:4px!important;padding:0!important;border:0!important;background:#4A403E!important;box-shadow:none!important}.slider-wrap input[type=range]::-webkit-slider-thumb{background:#D4A574!important;border:0!important}.slider-wrap input[type=range]::-moz-range-thumb{background:#D4A574;border:0;width:20px;height:20px;border-radius:50%}@media(max-width:900px){.tab-nav{justify-content:flex-start!important;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}.tab-nav::-webkit-scrollbar{display:none}.tab-btn{flex:none!important}}', crumb='Calculators', eye='Free tools · Savannah, Georgia · 2026', h1='Savannah real estate calculators',
+         title='Savannah Mortgage and Closing Cost Calculators | John Blanton',
+         related=['Savannah-Property-Taxes.html','Savannah-Flood-Insurance-Guide.html','Savannah-Buyers-Guide.html','Savannah-Sellers-Guide.html'],
          desc='Free Savannah real estate calculators: mortgage payment, seller net proceeds and closing costs, plus a relocation checklist, from John Blanton, Corcoran Austin Hill Realty.'),
-    dict(f='Savannah-Real-Estate-FAQ.html', img='still-river', crumb='FAQ', eye='Answers · Savannah real estate · 2026', h1='Frequently asked questions',
-         title='Savannah Real Estate FAQ | John Blanton | Corcoran Austin Hill Realty'),
+    dict(f='Savannah-Real-Estate-FAQ.html', img='still-river', crumb='FAQ', eye='Answers · Savannah real estate · 2026', h1='Savannah real estate questions, answered',
+         title='Savannah Real Estate FAQ | John Blanton',
+         related=['Savannah-Buyers-Guide.html','Savannah-Sellers-Guide.html','Savannah-Property-Taxes.html','Savannah-Flood-Insurance-Guide.html']),
 ]
 
 LIVE_HTML = '  <div class="section-divider"></div>\n\n  <!-- LIVE MLS CHARTS: ShowingTime+ InfoSparks embeds, refreshed nightly (js/live-charts.js) -->\n  <section class="live" id="live" aria-labelledby="liveTitle">\n    <div class="section-head">\n      <div class="section-eye">Live from the MLS · Updated nightly</div>\n      <h2 class="section-title" id="liveTitle">Chatham County, <em>month by month</em></h2>\n    </div>\n    <p class="live-intro">These charts pull straight from the Savannah Multi-List and refresh on their own every night. Pick a measure to see how it’s trending.</p>\n    <div class="live-tabs" role="tablist" aria-label="Market measures">\n      <button type="button" role="tab" id="liveTab-sale-price" aria-selected="true" aria-controls="livePanel" tabindex="0" data-id="tdveq-dbl" data-note="The average price of homes that closed each month.">Sale price</button>\n      <button type="button" role="tab" id="liveTab-price-sqft" aria-selected="false" aria-controls="livePanel" tabindex="-1" data-id="tdveK-5oC" data-note="The median sale price per square foot. Useful for comparing homes of different sizes.">Price per sq ft</button>\n      <button type="button" role="tab" id="liveTab-pct-original" aria-selected="false" aria-controls="livePanel" tabindex="-1" data-id="tdvey-f87" data-note="What sellers received compared with their first asking price. 100% is full price; lower usually means price cuts or negotiation.">% of original price</button>\n      <button type="button" role="tab" id="liveTab-days-on-market" aria-selected="false" aria-controls="livePanel" tabindex="-1" data-id="tdver-mW5" data-note="The average number of days homes spent on the market before selling.">Days on market</button>\n      <button type="button" role="tab" id="liveTab-homes-for-sale" aria-selected="false" aria-controls="livePanel" tabindex="-1" data-id="tdveX-pt2" data-note="How many homes were for sale each month. More homes for sale means more choice for buyers.">Homes for sale</button>\n      <button type="button" role="tab" id="liveTab-months-supply" aria-selected="false" aria-controls="livePanel" tabindex="-1" data-id="tdveD-L9d" data-note="How long the homes for sale would last at the recent pace of sales. Lower numbers favor sellers; higher numbers favor buyers.">Months of supply</button>\n      <button type="button" role="tab" id="liveTab-new-listings" aria-selected="false" aria-controls="livePanel" tabindex="-1" data-id="tdve3-Pgd" data-note="Homes newly put on the market each month.">New listings</button>\n      <button type="button" role="tab" id="liveTab-pending-sales" aria-selected="false" aria-controls="livePanel" tabindex="-1" data-id="tdves-lxI" data-note="Homes that went under contract each month, often the earliest sign of where closed sales are headed.">Pending sales</button>\n      <button type="button" role="tab" id="liveTab-closed-sales" aria-selected="false" aria-controls="livePanel" tabindex="-1" data-id="tdvez-v6I" data-note="Homes that finished closing each month.">Closed sales</button>\n    </div>\n    <div class="live-frame" id="livePanel" role="tabpanel" aria-labelledby="liveTab-sale-price">\n      <p class="live-wait">Loading live chart…</p>\n      <noscript><iframe src="https://sav.stats.showingtime.com/infoserv/s-v1/tdveq-dbl?w=800&amp;h=560" title="Sale price, Chatham County, month by month"></iframe></noscript>\n    </div>\n    <p class="live-note" id="liveNote" aria-live="polite"><b>Sale price. </b>The average price of homes that closed each month.</p>\n    <p class="live-src">Each point is one month of activity. Data from the Savannah Multi-List Corporation via ShowingTime+ InfoSparks, deemed reliable but not guaranteed.</p>\n  </section>\n\n'
 LIVE_CSS = '.live{scroll-margin-top:calc(var(--hh) + 24px)}.live .section-title{margin:0}.live-intro{font-size:16px;line-height:1.6;color:var(--soft);max-width:44em;margin:0 0 20px}.live-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}.live-tabs button{flex:none;min-height:42px;padding:0 16px;border:1px solid var(--line);border-radius:21px;background:transparent;color:var(--text);font:600 12px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;cursor:pointer;transition:border-color .2s,background .2s,color .2s}.live-tabs button:hover{border-color:var(--accent)}.live-tabs button[aria-selected=true]{background:var(--accent);border-color:var(--accent);color:var(--ink)}.live-tabs button:focus-visible{outline:2px solid #fff;outline-offset:2px}.live-frame{position:relative;height:560px;background:#fff;border:1px solid var(--line);overflow:hidden}.live-frame iframe{position:relative;z-index:1;display:block;width:100%;height:100%;border:0;opacity:0;transition:opacity .35s}.live-frame iframe.on{opacity:1}.live-frame iframe[hidden]{display:none}.live-wait{position:absolute;inset:0;display:grid;place-items:center;margin:0;font:600 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#6E6567}.live-frame noscript iframe{opacity:1}.live-note{font-size:15px;line-height:1.6;color:var(--soft);max-width:52em;margin:16px 0 6px;min-height:3.2em}.live-note b{color:var(--text);font-weight:600}.live-src{font-size:12px;line-height:1.5;color:var(--soft);opacity:.8;margin:0}@media(max-width:899px){.live-frame{height:420px}}@media(max-width:680px){.live-tabs{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:0 -24px 14px;padding:0 24px 4px;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 20px,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,transparent 0,#000 20px,#000 calc(100% - 36px),transparent)}.live-tabs::-webkit-scrollbar{display:none}.live-frame{margin:0 -24px;border-left:0;border-right:0}}'
+
+RELATED_INFO = {
+    'About-John-Blanton.html': ('About John', 'Savannah native, REALTOR® and finance background.'),
+    'Recently-Sold.html': ('My sales and listings', 'All 16 closings, with dates and sides.'),
+    'Home-Valuation.html': ('What’s my home worth?', 'A free, no-obligation estimate.'),
+    'Savannah-Buyers-Guide.html': ('Buyer’s guide', 'Eight steps from pre-approval to closing.'),
+    'Savannah-Sellers-Guide.html': ('Seller’s guide', 'Pricing, prep and Georgia closing costs.'),
+    'Savannah-Buyers-Closing-Checklist.html': ('Buyer’s closing checklist', 'What to do after you get the keys.'),
+    'Savannah-Sellers-Closing-Checklist.html': ('Seller’s closing checklist', 'What to wrap up before and after closing.'),
+    'Savannah-Neighborhood-Guide.html': ('Neighborhood guide', '16 areas with a map and price ranges.'),
+    'Savannah-Market-Overview.html': ('Market overview', 'Prices and days on market, updated weekly.'),
+    'Savannah-Real-Estate-Tools.html': ('Calculators', 'Mortgage, net proceeds and closing costs.'),
+    'Savannah-Real-Estate-FAQ.html': ('FAQ', 'Straight answers to common questions.'),
+    'Savannah-Property-Taxes.html': ('Property taxes', '2026 rates, exemptions and deadlines.'),
+    'Savannah-Flood-Insurance-Guide.html': ('Flood and insurance guide', 'Flood zones, new FEMA maps and premiums.'),
+    'Moving-to-Savannah.html': ('Moving to Savannah', 'Where to live, costs and your first 30 days.'),
+    'Search-Homes.html': ('Search homes', 'Every active listing in the MLS.'),
+    'Book-a-Call.html': ('Book a call', 'Fifteen minutes, no pressure.'),
+}
+def related_html(files):
+    items = ''.join(f'<li><a href="{url(f)}"><b>{RELATED_INFO[f][0]}</b><span>{RELATED_INFO[f][1]}</span></a></li>' for f in files)
+    return f'<nav class="related" aria-labelledby="relTitle"><h2 id="relTitle">Keep reading</h2><ul>{items}</ul></nav>'
+
+def hood_id(name): return 'hood-' + re.sub(r'[^a-z0-9]+', '-', name.lower()).strip('-')
 
 HEAD_SHARED = '''<meta name="theme-color" content="#1A1718">
 <link rel="icon" href="img/favicon.ico" sizes="any">
@@ -405,6 +442,22 @@ def build(p):
         if tb.parent and 'tscroll' in (tb.parent.get('class') or []): continue
         wrap = soup.new_tag('div', attrs={'class': 'tscroll'}); tb.wrap(wrap)
 
+    # ---- real headings and anchors
+    if p['f'] == 'Savannah-Real-Estate-FAQ.html':
+        for q in body.select('button.faq-q'):
+            h = soup.new_tag('h3', attrs={'class': 'faq-h'}); q.wrap(h)
+    if p['f'] == 'Savannah-Neighborhood-Guide.html':
+        for card in body.select('div.hood-card'):
+            nm = card.select_one('div.card-name')
+            if nm:
+                card['id'] = hood_id(nm.get_text(strip=True)); nm.name = 'h3'
+    if p.get('related'):
+        rel = BeautifulSoup(related_html(p['related']), 'html.parser')
+        main = body.find('main')
+        if main: main.append(rel)
+        else:
+            box = soup.new_tag('div', attrs={'class': 'wrap related-wrap'}); box.append(rel); body.append(box)
+
     # ---- shared header, menu, footer
     hdr = HEADER
     cur = NAV_MATCH.get(p['f'])
@@ -444,6 +497,7 @@ MAP_HTML = """<section class="hmap" aria-labelledby="hmapTitle">
 
 def post(html, p):
     if p.get('css'): html = html.replace('</style>', p['css'] + '\n</style>', 1)
+    html = html.replace('</style>', 'h3.faq-h{margin:0;font:inherit}h3.card-name{margin-top:0}.mkt-summary{font-family:\'Caslon\',serif;font-size:clamp(20px,1rem + .8vw,26px);line-height:1.45;color:#FFFFFF;max-width:40em;margin:0 0 14px}.mkt-byline{font-size:13px;letter-spacing:.04em;color:#B8AEA8;margin:0 0 44px}\n</style>', 1)
     if p.get('live'):
         html = html.replace('</style>', LIVE_CSS + '\n</style>', 1)
         html = html.replace('<script src="js/site.js"></script>', '<script src="js/site.js"></script>\n<script src="js/live-charts.js"></script>', 1)

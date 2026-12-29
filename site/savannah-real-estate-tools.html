@@ -19,7 +19,7 @@
 
 
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Savannah Real Estate Calculators | John Blanton | Corcoran Austin Hill Realty</title><meta content="Free Savannah real estate calculators: mortgage payment, seller net proceeds and closing costs, plus a relocation checklist, from John Blanton, Corcoran Austin Hill Realty." name="description"/>
+<title>Savannah Mortgage and Closing Cost Calculators | John Blanton</title><meta content="Free Savannah real estate calculators: mortgage payment, seller net proceeds and closing costs, plus a relocation checklist, from John Blanton, Corcoran Austin Hill Realty." name="description"/>
 <meta content="#1A1718" name="theme-color"/>
 <link href="img/favicon.ico" rel="icon" sizes="any"/>
 <link href="img/jb-icon-96.png" rel="icon" sizes="96x96" type="image/png"/>
@@ -150,10 +150,11 @@ body{background:#1A1718;font-family:'Franklin',Helvetica,Arial,sans-serif;color:
 .result-val em{font-style:normal}
 .relo-title em{font-style:normal}
 .cta-box h3 em{font-style:normal}.hint a{color:#C2E86A;text-underline-offset:2px}#p-bc-seller[style*="#131011"],#p-bc-buyer[style*="#131011"]{background:#C2E86A!important;color:#231F20!important}.slider-wrap input[type=range]{height:4px!important;padding:0!important;border:0!important;background:#4A403E!important;box-shadow:none!important}.slider-wrap input[type=range]::-webkit-slider-thumb{background:#C2E86A!important;border:0!important}.slider-wrap input[type=range]::-moz-range-thumb{background:#C2E86A;border:0;width:20px;height:20px;border-radius:50%}@media(max-width:900px){.tab-nav{justify-content:flex-start!important;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}.tab-nav::-webkit-scrollbar{display:none}.tab-btn{flex:none!important}}
+h3.faq-h{margin:0;font:inherit}h3.card-name{margin-top:0}.mkt-summary{font-family:'Caslon',serif;font-size:clamp(20px,1rem + .8vw,26px);line-height:1.45;color:#FFFFFF;max-width:40em;margin:0 0 14px}.mkt-byline{font-size:13px;letter-spacing:.04em;color:#B8AEA8;margin:0 0 44px}
 </style>
 <link href="https://savannahga-realtor.com/savannah-real-estate-tools" rel="canonical"/><meta content="website" property="og:type"/>
 <meta content="John Blanton, Savannah REALTOR®" property="og:site_name"/>
-<meta content="Savannah Real Estate Calculators | John Blanton | Corcoran Austin Hill Realty" property="og:title"/>
+<meta content="Savannah Mortgage and Closing Cost Calculators | John Blanton" property="og:title"/>
 <meta content="Free Savannah real estate calculators: mortgage payment, seller net proceeds and closing costs, plus a relocation checklist, from John Blanton, Corcoran Austin Hill Realty." property="og:description"/>
 <meta content="https://savannahga-realtor.com/savannah-real-estate-tools" property="og:url"/>
 <meta content="https://savannahga-realtor.com/img/og-image.jpg" property="og:image"/>
@@ -222,7 +223,7 @@ body{background:#1A1718;font-family:'Franklin',Helvetica,Arial,sans-serif;color:
 <section class="phero" data-hero="" id="main" style="background-image:url(media/hero-desktop.jpg)"><div class="wrap">
 <div class="crumb fx"><a href="/">Home</a><span aria-hidden="true">/</span><span>Calculators</span></div>
 <p class="caps fx">Free tools · Savannah, Georgia · 2026</p>
-<h1 class="fx">Real estate calculators</h1>
+<h1 class="fx">Savannah real estate calculators</h1>
 <p class="lede fx">Mortgage payments, seller proceeds, and your Savannah relocation checklist</p>
 </div></section>
 <div class="tab-nav">
@@ -1110,7 +1111,7 @@ function calcClosingBuyer() {
   const lenderTotal = origination + prepaidInterest + creditReport + eRecording;
   const titleTotal  = titleInsOwner + titleInsLender + attorneyFees + postClosing +
                       preSettlement + titleBinder + titleCert + titleSearch + icplFee + overnight;
-  const govTotal    = recordingFee + grma + transferTax + intangiblesTax;
+  const govTotal    = recordingFee + grma + intangiblesTax;   // the seller pays the GA transfer tax
   const prepaid     = homeownersIns + propertyTaxEsc;
   const closingTotal = lenderTotal + titleTotal + govTotal + prepaid + fhaMIP + vaFee;
   const totalCash    = down + closingTotal;
@@ -1132,7 +1133,6 @@ function calcClosingBuyer() {
   bd += ccLine('Title Binder + Certification', 245, 245);
   bd += ccLine('Post-Closing Requirements', 390, 390);
   bd += ccLine('Recording Fees + GRMA', 60, 60);
-  bd += ccLine('GA Transfer Tax ($1/$1K)', transferTax, transferTax);
   if (!isCash) bd += ccLine('GA Intangibles Tax (0.3%)', intangiblesTax, intangiblesTax, '#C2E86A');
   bd += ccLine("Homeowner\'s Insurance (1yr)", homeownersIns * 0.8, homeownersIns * 1.2);
   bd += ccLine('Property Tax Escrow (3–8 mo. depending on close date)', propertyTaxEsc * 0.8, propertyTaxEsc * 2.5);
@@ -1191,7 +1191,7 @@ calcClosingBuyer();
 </script>
 <!-- Sticky Contact Button -->
 
-
+<div class="wrap related-wrap"><nav aria-labelledby="relTitle" class="related"><h2 id="relTitle">Keep reading</h2><ul><li><a href="/savannah-property-taxes"><b>Property taxes</b><span>2026 rates, exemptions and deadlines.</span></a></li><li><a href="/savannah-flood-insurance-guide"><b>Flood and insurance guide</b><span>Flood zones, new FEMA maps and premiums.</span></a></li><li><a href="/savannah-buyers-guide"><b>Buyer’s guide</b><span>Eight steps from pre-approval to closing.</span></a></li><li><a href="/savannah-sellers-guide"><b>Seller’s guide</b><span>Pricing, prep and Georgia closing costs.</span></a></li></ul></nav></div>
 <div class="foot" role="contentinfo">
 <div class="wrap">
 <div class="top2">
