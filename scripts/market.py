@@ -63,6 +63,21 @@ TEXT = {
         'balanced': 'Buyers have options — your home must stand out on price, condition, and presentation to compete effectively.',
         'buyer': 'Buyers have plenty of choices — your home must stand out on price, condition, and presentation to sell.',
     },
+    'buyers_overview': {
+        'seller': "Savannah's housing market favors sellers right now: inventory is tight and homes are selling at roughly {s2l} of list price, so prepared, pre-approved buyers have the edge.",
+        'balanced': "After years of frenzied bidding wars and rapid appreciation, Savannah's housing market has reached a welcome equilibrium: steady inventory, steady demand, and homes selling at roughly {s2l} of list price. That's real opportunity for prepared buyers who no longer have to waive every contingency to compete.",
+        'buyer': "Savannah's housing market favors buyers right now: inventory is plentiful and homes are selling at roughly {s2l} of list price, giving prepared buyers real room to negotiate.",
+    },
+    'sellers_intro': {
+        'seller': 'Demand is strong, but buyers are still price-sensitive.',
+        'balanced': 'The days of putting a sign in the yard and fielding multiple offers over asking are behind us.',
+        'buyer': 'Buyers have plenty of choices right now, so every listing has to earn its showings.',
+    },
+    'faq_contingency': {
+        'seller': 'In today’s seller’s market, some buyers waive the appraisal contingency to compete. I rarely recommend waiving inspection or financing.',
+        'balanced': 'In today’s balanced market, you can typically include all three. In a hot seller’s market, some buyers waive the appraisal contingency to compete.',
+        'buyer': 'In today’s buyer’s market, you can typically include all three. In a hot seller’s market, some buyers waive the appraisal contingency to compete.',
+    },
     'buyers_offer': {
         'seller': 'In a seller’s market, strong offers at or near list price are common for well-priced homes.',
         'balanced': 'In a balanced market, initial offers near or slightly below list price are reasonable.',
@@ -109,7 +124,7 @@ def derive(M):
         'market': LABEL[kind], 'market_title': TITLE[kind], 'Market': cap(LABEL[kind]),
     }
     for key, variants in TEXT.items():
-        V[key] = variants[kind].format(mos=V['mos'])
+        V[key] = variants[kind].format(**V)
 
     # sweet spot: the two neighboring price ranges with the most sales
     b = M['bands']
@@ -154,6 +169,8 @@ def derive(M):
         lo, hi_d = f3[0]['med_dom'], f3[-1]['med_dom']
         V['fast_range'] = f'{num(lo)}–{num(hi_d)}' if r(lo) != r(hi_d) else num(lo)
         V['fast_cmp'] = 'well below' if hi_d < M['med_dom'] else 'compared with'
+        V['dom_spread'] = (f"from {num(fast[0]['med_dom'])} days in {fast[0]['short']} ({fast[0]['zip']}) "
+                           f"to {num(slow['med_dom'])} days in {slow['short']} ({slow['zip']})")
     return V
 
 def zip_rows(M):
