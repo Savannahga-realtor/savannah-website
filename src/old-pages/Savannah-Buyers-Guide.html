@@ -172,7 +172,7 @@ footer{background:var(--charcoal);color:var(--cream);text-align:center;padding:5
   <div class="stats">
     <div class="stat"><span class="stat-num"><span data-m="avg_price_k">$472K</span></span><span class="stat-label">Avg. Sale Price</span></div>
     <div class="stat"><span class="stat-num"><span data-m="avg_dom">86</span></span><span class="stat-label">Avg. Days on Market</span></div>
-    <div class="stat"><span class="stat-num">7.05%</span><span class="stat-label">30-Yr Fixed Rate</span></div>
+    <div class="stat"><span class="stat-num"><span data-m="rate">7.05%</span></span><span class="stat-label">30-Yr Fixed Rate</span></div>
     <div class="stat"><span class="stat-num">2026</span><span class="stat-label">Balanced Market</span></div>
   </div>
 </div>
@@ -235,25 +235,25 @@ footer{background:var(--charcoal);color:var(--cream);text-align:center;padding:5
       <span class="market-card-note">Median: <span data-m="med_dom">63</span> days</span>
     </div>
     <div class="market-card">
-      <span class="market-card-val">7.05%</span>
-      <span class="market-card-label">30-Yr Rate</span>
-      <span class="market-card-note">Conventional</span>
+      <span class="market-card-val"><span data-m="rate">7.05%</span></span>
+      <span class="market-card-label">30-Yr Fixed Rate</span>
+      <span class="market-card-note">Freddie Mac, <span data-m="rate_date_short">Dec 24, 2026</span></span>
     </div>
     <div class="market-card">
-      <span class="market-card-val">~6.25%</span>
-      <span class="market-card-label">15-Yr Rate</span>
+      <span class="market-card-val"><span data-m="rate15">6.25%</span></span>
+      <span class="market-card-label">15-Yr Fixed Rate</span>
       <span class="market-card-note">National avg.</span>
     </div>
   </div>
 
-  <h3 style="font-family:'Playfair Display',serif;font-size:20px;color:var(--moss);margin-bottom:16px;font-weight:700">Current Mortgage Rates — Savannah, GA (November 2026)</h3>
+  <h3 style="font-family:'Playfair Display',serif;font-size:20px;color:var(--moss);margin-bottom:16px;font-weight:700">Mortgage Rates — National Averages, Week of <span data-m="rate_date">December 24, 2026</span></h3>
   <table class="rate-table">
     <thead><tr><th>Loan Type</th><th>Typical Rate</th><th>Notes</th></tr></thead>
     <tbody>
-      <tr><td>30-Year Conventional</td><td>~7.05%</td><td>Standard for most buyers</td></tr>
-      <tr><td>15-Year Conventional</td><td>~6.25%</td><td>Lower rate, higher payment</td></tr>
-      <tr><td>FHA Loan</td><td>~6.55%</td><td>Low down payment (3.5%)</td></tr>
-      <tr><td>VA Loan</td><td>~6.61%</td><td>Eligible veterans; Georgia Dream</td></tr>
+      <tr><td>30-Year Fixed</td><td><span data-m="rate">7.05%</span></td><td>Standard for most buyers</td></tr>
+      <tr><td>15-Year Fixed</td><td><span data-m="rate15">6.25%</span></td><td>Lower rate, higher payment</td></tr>
+      <tr><td>FHA Loan</td><td>Ask your lender</td><td>Low down payment (3.5%)</td></tr>
+      <tr><td>VA Loan</td><td>Ask your lender</td><td>Eligible veterans; Georgia Dream</td></tr>
     </tbody>
   </table>
 
@@ -361,32 +361,32 @@ footer{background:var(--charcoal);color:var(--cream);text-align:center;padding:5
 
   <div class="hood-card">
     <div class="hood-header"><span class="hood-name">Starland District</span><span class="hood-price">$250K – $1M+</span><span style="font-family:\'Jost\',sans-serif;font-size:11px;font-style:italic;color:var(--muted);display:block;margin-top:2px">Avg. range · outliers exist</span></div>
-    <div class="hood-tags">Trending · Arts &amp; Culture · Young Professionals</div>
+    <div class="hood-tags">Trending · Arts &amp; Culture · Restaurants</div>
     <div class="hood-desc">Once industrial, Starland is now Savannah's most vibrant hub — art studios, record shops, acclaimed restaurants, and local breweries. Renovated historic homes blend with creative energy. Among the highest appreciation potential in 2026.</div>
   </div>
 
   <div class="hood-card">
     <div class="hood-header"><span class="hood-name">Ardsley Park</span><span class="hood-price">$300K – $2M+</span><span style="font-family:\'Jost\',sans-serif;font-size:11px;font-style:italic;color:var(--muted);display:block;margin-top:2px">Avg. range · outliers exist</span></div>
-    <div class="hood-tags">Family Favorite · Tree-Lined · Strong Resale Value</div>
+    <div class="hood-tags">Historic Homes · Tree-Lined · Strong Resale Value</div>
     <div class="hood-desc">Savannah's first "automobile suburb," established 1910. Tree-canopied streets, 11 landscaped squares, and architecture ranging from Craftsman bungalows to Tudor Revival mansions. Just 15 minutes from downtown. Described by local agents as simply "solid."</div>
   </div>
 
   <div class="hood-card">
     <div class="hood-header"><span class="hood-name">Victorian District</span><span class="hood-price">$300K – $3M+</span><span style="font-family:\'Jost\',sans-serif;font-size:11px;font-style:italic;color:var(--muted);display:block;margin-top:2px">Avg. range · outliers exist</span></div>
     <div class="hood-tags">Value Option · Historic · Eclectic Community</div>
-    <div class="hood-desc">Just south of the Historic District, featuring elaborate colorful wood-frame Victorian homes. A mix of students, young professionals, and long-term residents. More affordable than the core historic district while carrying real character and proximity to Forsyth Park.</div>
+    <div class="hood-desc">Just south of the Historic District, featuring elaborate colorful wood-frame Victorian homes. Homes range from restored Victorians to carriage houses and apartments. More affordable than the core historic district while carrying real character and proximity to Forsyth Park.</div>
   </div>
 
   <div class="hood-card">
     <div class="hood-header"><span class="hood-name">Isle of Hope</span><span class="hood-price">$350K – $1.2M</span><span style="font-family:\'Jost\',sans-serif;font-size:11px;font-style:italic;color:var(--muted);display:block;margin-top:2px">Avg. range · outliers exist</span></div>
     <div class="hood-tags">Coastal Living · Waterfront · Close-Knit Community</div>
-    <div class="hood-desc">Winding roads, waterfront views, historic cottages, and one of the most scenic drives in Georgia along Bluff Drive. Marina access and walking paths. Ideal for buyers seeking a slower pace and close relationship with the water. One of those neighborhoods people move to and rarely want to leave.</div>
+    <div class="hood-desc">Winding roads, waterfront views, historic cottages, and one of the most scenic drives in Georgia along Bluff Drive. Marina access and walking paths. Docks, marshes and the Skidaway River are part of daily life here. One of those neighborhoods people move to and rarely want to leave.</div>
   </div>
 
   <div class="hood-card">
     <div class="hood-header"><span class="hood-name">Wilmington Island</span><span class="hood-price">$300K – $1M+</span><span style="font-family:\'Jost\',sans-serif;font-size:11px;font-style:italic;color:var(--muted);display:block;margin-top:2px">Avg. range · outliers exist</span></div>
-    <div class="hood-tags">Island Life · Family-Oriented · Suburban Quiet</div>
-    <div class="hood-desc">A consistently top-ranked choice for families, offering parks, convenient suburban lifestyle, and proximity to the water. About 10 miles from central Savannah. Homes range from 1990s ranches to Lowcountry-style builds. The Truman Parkway makes downtown commutes manageable.</div>
+    <div class="hood-tags">Island Life · Waterfront · Suburban</div>
+    <div class="hood-desc">Suburban island living with parks, marinas and easy access to the water. About 10 miles east of central Savannah. Homes range from 1990s ranches to Lowcountry-style builds. The Islands Expressway (US-80) makes the drive downtown straightforward, and Tybee is about 20 minutes away.</div>
   </div>
 
   <div class="hood-card">
@@ -398,19 +398,19 @@ footer{background:var(--charcoal);color:var(--cream);text-align:center;padding:5
   <div class="hood-card">
     <div class="hood-header"><span class="hood-name">Live Oak</span><span class="hood-price">$200K – $400K</span><span style="font-family:\'Jost\',sans-serif;font-size:11px;font-style:italic;color:var(--muted);display:block;margin-top:2px">Avg. range · outliers exist</span></div>
     <div class="hood-tags">31404 · North of Daffin Park · Established Trees · Midtown Adjacent</div>
-    <div class="hood-desc">Live Oak is a quiet, established neighborhood just north of Daffin Park in the 31404 zip code. Shaded by the towering live oaks that give it its name, the area offers a peaceful, residential feel with easy access to Victory Drive shops, Daffin Park recreation, and the broader Midtown corridor. A solid choice for buyers who want a settled neighborhood with mature landscaping, convenient location, and good value without straying far from the heart of Savannah.</div>
+    <div class="hood-desc">Live Oak is an established neighborhood just north of Daffin Park in the 31404 zip code. Shaded by the towering live oaks that give it its name, the area offers a peaceful, residential feel with easy access to Victory Drive shops, Daffin Park recreation, and the broader Midtown corridor. A solid choice for buyers who want a settled neighborhood with mature landscaping, convenient location, and good value without straying far from the heart of Savannah.</div>
   </div>
 
   <div class="hood-card">
     <div class="hood-header"><span class="hood-name">Baldwin Park</span><span class="hood-price">$300K – $1M+</span><span style="font-family:\'Jost\',sans-serif;font-size:11px;font-style:italic;color:var(--muted);display:block;margin-top:2px">Avg. range · outliers exist</span></div>
     <div class="hood-tags">Affordable · Midtown Adjacent · Hidden Gem</div>
-    <div class="hood-desc">Baldwin Park is one of Savannah's best-kept secrets — a central neighborhood of quaint bungalows and family homes on tree-lined streets, within easy reach of Habersham Village shops and restaurants. Consistently ranked among the city's safest neighborhoods, it offers genuine affordability without sacrificing charm or location. A great option for first-time buyers and investors looking for value with appreciation potential in an established community.</div>
+    <div class="hood-desc">Baldwin Park is one of Savannah's best-kept secrets — a central neighborhood of quaint bungalows and single-family homes on tree-lined streets, close to Habersham Village shops and restaurants. It offers genuine affordability without sacrificing charm or location. A great option for first-time buyers and investors looking for value with appreciation potential in an established community.</div>
   </div>
 
   <div class="hood-card">
     <div class="hood-header"><span class="hood-name">Windsor Forest</span><span class="hood-price">$250K – $500K</span><span style="font-family:\'Jost\',sans-serif;font-size:11px;font-style:italic;color:var(--muted);display:block;margin-top:2px">Avg. range · outliers exist</span></div>
-    <div class="hood-tags">Southside · River-Bordered · Established Families</div>
-    <div class="hood-desc">Located on Savannah's southside and bordered by the Vernon and Little Ogeechee rivers, Windsor Forest is a serene, established residential community with a median sale price around $320K and homes selling in roughly 65 days. Tree-shaded streets, good school options including nearby Savannah Country Day School, and no-HOA pockets make it attractive for families seeking space and value.</div>
+    <div class="hood-tags">Southside · River-Bordered · Established</div>
+    <div class="hood-desc">Located on Savannah's southside and bordered by the Vernon and Little Ogeechee rivers, Windsor Forest is an established residential community. Across the 31419 ZIP, the median sale price was <span data-m="zipk_31419">$331K</span> over the last 180 days, with a median of <span data-m="zipdom_31419">64</span> days on market. Tree-shaded streets, no-HOA pockets, and Savannah Country Day School nearby.</div>
   </div>
 
   <div class="hood-card">
@@ -421,20 +421,20 @@ footer{background:var(--charcoal);color:var(--cream);text-align:center;padding:5
 
   <div class="hood-card">
     <div class="hood-header"><span class="hood-name">Pooler</span><span class="hood-price">$300K – $900K+</span><span style="font-family:\'Jost\',sans-serif;font-size:11px;font-style:italic;color:var(--muted);display:block;margin-top:2px">Avg. range · outliers exist</span></div>
-    <div class="hood-tags">Fast-Growing · New Construction · Top Schools · Airport Adjacent</div>
-    <div class="hood-desc">Pooler is one of the fastest-growing cities in Georgia, with home values up 7%+ year-over-year and median prices around $340K–$390K. The city offers abundant new construction, top-rated schools (including New Hampstead K–8 and Savannah Christian Preparatory), and outstanding amenities — Tanger Outlets, major employers, and easy airport access. Homes typically go to pending in about 9 days in competitive pockets.</div>
+    <div class="hood-tags">Fast-Growing · New Construction · Shopping · Airport Adjacent</div>
+    <div class="hood-desc">Pooler is one of the fastest-growing cities in Georgia, with a median sale price of <span data-m="zipk_31322">$350K</span> over the last 180 days. The city offers abundant new construction, schools including New Hampstead K–8 and Savannah Christian Preparatory, and amenities like Tanger Outlets, major employers, and easy airport access.</div>
   </div>
 
   <div class="hood-card">
     <div class="hood-header"><span class="hood-name">Richmond Hill</span><span class="hood-price">$300K – $800K</span><span style="font-family:\'Jost\',sans-serif;font-size:11px;font-style:italic;color:var(--muted);display:block;margin-top:2px">Avg. range · outliers exist</span></div>
-    <div class="hood-tags">Bryan County · Top-Rated Schools · Suburban Comfort · 20 Min to Downtown</div>
-    <div class="hood-desc">Richmond Hill sits just south of Savannah in Bryan County and is consistently ranked among Georgia's top communities for families, driven by its outstanding school system. Homes average around $390K–$415K and the market is active — well-priced homes often go under contract within days. Planned communities, new construction, and a small-town feel with proximity to Fort Stewart and downtown Savannah make this a perennial top choice for military families and commuters alike.</div>
+    <div class="hood-tags">Bryan County · New Construction · Suburban · 20 Min to Downtown</div>
+    <div class="hood-desc">Richmond Hill sits just south of Savannah in Bryan County and is served by Bryan County Schools. Planned communities, new construction, and a small-town feel, with easy access to I-95, Fort Stewart, and downtown Savannah.</div>
   </div>
 
   <div class="hood-card">
     <div class="hood-header"><span class="hood-name">Tybee Island</span><span class="hood-price">$500K – $1.5M+</span><span style="font-family:\'Jost\',sans-serif;font-size:11px;font-style:italic;color:var(--muted);display:block;margin-top:2px">Avg. range · outliers exist</span></div>
     <div class="hood-tags">Beach Town · Vacation &amp; STR Potential · Island Lifestyle · Flood Zone Awareness</div>
-    <div class="hood-desc">Just 18 miles from downtown Savannah, Tybee Island is Georgia's own beach town — colorful, laid-back, and fiercely beloved. Median home prices around $673K–$699K reflect both primary residence and strong short-term rental demand. Beachside cottages, raised Lowcountry homes, and oceanfront properties define the inventory. Critical note: virtually all of Tybee is in a FEMA flood zone, so flood insurance is mandatory and can be substantial. Tybee rewards buyers who do their homework.</div>
+    <div class="hood-desc">Just 18 miles from downtown Savannah, Tybee Island is Georgia's own beach town — colorful, laid-back, and fiercely beloved. A median sale price of <span data-m="zipk_31328">$613K</span> over the last 180 days reflects both primary residence and strong short-term rental demand. Beachside cottages, raised Lowcountry homes, and oceanfront properties define the inventory. Critical note: virtually all of Tybee is in a FEMA flood zone, so flood insurance is mandatory and can be substantial. Tybee rewards buyers who do their homework.</div>
   </div>
 
   <div class="hood-card">
@@ -454,7 +454,7 @@ footer{background:var(--charcoal);color:var(--cream);text-align:center;padding:5
   <div class="tip-card"><div class="tip-title">🏛️ Historic District Rules</div><div class="tip-body">Buying within the Landmark Historic District or other conservation districts means renovations require approval from the Metropolitan Planning Commission. Understand these constraints before you buy — but also know that preservation rules protect your investment's character and value.</div></div>
   <div class="tip-card"><div class="tip-title">🐛 Termites &amp; Moisture</div><div class="tip-body">Georgia's heat and humidity create ideal conditions for termites and wood rot — especially in older homes. Never skip a pest inspection. Ask for evidence of a transferable termite bond. Inspect attic ventilation, crawl spaces, and any wood near the foundation carefully.</div></div>
   <div class="tip-card"><div class="tip-title">🚗 Test Your Commute</div><div class="tip-body">While the Truman Parkway is a helpful artery, peak-hour congestion in Savannah is a real consideration in 2026. Drive your actual commute route during actual rush hour before committing to a neighborhood. Some areas that look close on a map add significant time during peak hours.</div></div>
-  <div class="tip-card"><div class="tip-title">🎓 School Research Matters</div><div class="tip-body">Chatham County Schools offer competitive Magnet programs, but they use a lottery system. Many families choose from Savannah's robust private school network. Research the school situation before deciding on a neighborhood — proximity does not guarantee access to a preferred program.</div></div>
+  <div class="tip-card"><div class="tip-title">🎓 School Research Matters</div><div class="tip-body">Chatham County Schools offer competitive Magnet programs, but they use a lottery system. Savannah also has a number of private schools. Research the school situation before deciding on a neighborhood — proximity does not guarantee access to a preferred program.</div></div>
   <div class="tip-card"><div class="tip-title">🎭 Tourism in the Historic District</div><div class="tip-body">If you buy downtown, you are buying in one of America's most-visited historic districts. Trolley tours, ghost tours, St. Patrick's Day crowds (one of the largest in the US), and film production activity are part of daily life. For some buyers this is a feature; for others, a dealbreaker.</div></div>
 </section>
 

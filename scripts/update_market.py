@@ -27,7 +27,7 @@ MAX_CHANGE = {'sold': .6, 'active': .6, 'pending': .8, 'avg_price': .3, 'med_pri
 
 def check(new, old, force=False):
     errs = []
-    for k in ['as_of', 'period_days', 'bands', 'types', 'beds_sfr', 'zips'] + NUMBERS:
+    for k in ['as_of', 'period_days', 'bands', 'types', 'beds_sfr', 'zips', 'mortgage'] + NUMBERS:
         if k not in new: errs.append(f'missing "{k}"')
     if errs: return errs
     try:
@@ -65,6 +65,18 @@ def check(new, old, force=False):
     if len(shown) < 8: errs.append(f'only {len(shown)} of the {len(market.AREAS)} table ZIPs have {market.MIN_ZIP_SALES}+ sales')
     for z, v in new['zips'].items():
         if set(v) != {'sold', 'med_price', 'med_dom'}: errs.append(f'ZIP {z} must have sold, med_price and med_dom'); break
+    # mortgage rates (Freddie Mac PMMS)
+    mg, omg = new['mortgage'], old.get('mortgage', {})
+    try:
+        rd = datetime.date.fromisoformat(mg['as_of'])
+        for k in ('rate_30y', 'rate_15y'):
+            if not 2 <= mg[k] <= 12: errs.append(f'mortgage {k} = {mg[k]} is outside 2–12%')
+        if not 0 <= (datetime.date.fromisoformat(new['as_of']) - rd).days <= 14:
+            errs.append(f"mortgage rate date {mg['as_of']} should be within 14 days before as_of {new['as_of']}")
+        if omg and abs(mg['rate_30y'] - omg['rate_30y']) > 1 and not force:
+            errs.append(f"30-year rate moved {omg['rate_30y']} → {mg['rate_30y']}; confirm, then rerun with --force")
+    except (KeyError, TypeError, ValueError) as e:
+        errs.append(f'mortgage needs rate_30y, rate_15y and as_of (YYYY-MM-DD): {e!r}')
     # every value the pages use must be computable
     try:
         market.derive(new); market.blocks(new)
@@ -82,7 +94,7 @@ def summary(old, new):
     o, n = market.derive(old), market.derive(new)
     rows = [('Average sale price', 'avg_price'), ('Median sale price', 'med_price'), ('Days on market (avg)', 'avg_dom'),
             ('Sale to list', 's2l'), ('Months of supply', 'mos'), ('Closed sales', 'sold'), ('Active listings', 'active'),
-            ('Market', 'market')]
+            ('Market', 'market'), ('30-year rate (Freddie Mac)', 'rate')]
     lines = [f"Market figures as of {n['date_long']} (last 180 days):"]
     lines += [f'- {label}: {o[k]} → {n[k]}' if o[k] != n[k] else f'- {label}: {n[k]} (no change)' for label, k in rows]
     return '\n'.join(lines)

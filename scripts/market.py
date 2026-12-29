@@ -125,6 +125,16 @@ def derive(M):
 
     for z, v in M['zips'].items():
         V['zip_' + z] = money(v['med_price'])
+        V['zipk_' + z] = money_k(v['med_price'])
+        V['zipdom_' + z] = num(v['med_dom'])
+
+    # mortgage rates (Freddie Mac PMMS, national weekly averages)
+    mg = M['mortgage']; rd = datetime.date.fromisoformat(mg['as_of'])
+    V['rate'] = f"{mg['rate_30y']:.2f}%"
+    V['rate15'] = f"{mg['rate_15y']:.2f}%"
+    V['rate_val'] = f"{mg['rate_30y']:.2f}"
+    V['rate_date'] = f'{rd:%B} {rd.day}, {rd.year}'
+    V['rate_date_short'] = f'{rd:%b} {rd.day}, {rd.year}'
 
     # ZIPs
     Z = zip_rows(M)
@@ -189,6 +199,7 @@ def blocks(M):
 
 # ---------------------------------------------------------------- fill
 SPAN = re.compile(r'(<span data-m="([\w]+)"[^>]*>)(.*?)(</span>)', re.S)
+ATTR = re.compile(r'(value=")([^"]*)("\s+data-mv="([\w]+)")')   # <input value="7.21" data-mv="rate_val">
 BLOCK = re.compile(r'(<!--m:([\w]+)-->)(.*?)(<!--/m:\2-->)', re.S)
 
 def fill(html, M=None):
@@ -202,7 +213,11 @@ def fill(html, M=None):
         k = m.group(2)
         if k not in B: raise KeyError(f'unknown market block "{k}"')
         return m.group(1) + B[k] + m.group(4)
-    return BLOCK.sub(bl, SPAN.sub(sp, html))
+    def at(m):
+        k = m.group(4)
+        if k not in V: raise KeyError(f'unknown market value "{k}"')
+        return m.group(1) + V[k] + m.group(3)
+    return ATTR.sub(at, BLOCK.sub(bl, SPAN.sub(sp, html)))
 
 if __name__ == '__main__':
     M = load()

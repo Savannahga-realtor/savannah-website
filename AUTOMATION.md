@@ -61,6 +61,10 @@ All of A, B, C and E1–E6 use the same filters: statuses `["Closed"]`, soldAfte
 
 There is no call for sale-to-list: it is A's mean close price ÷ A's mean list price (total sale prices ÷ total list prices). `real_estate_performance` has no state filter, so don't use it.
 
+### 2b. Mortgage rates (Freddie Mac)
+
+Look up Freddie Mac's latest Primary Mortgage Market Survey (PMMS). It is published on Thursdays at freddiemac.com/pmms, and its press releases appear on GlobeNewswire. Use WebSearch or WebFetch; the shell can't reach these sites. Take the **30-year and 15-year fixed averages** and the survey's **"as of" date**. Use only Freddie Mac's own figures, never a lender's or a news site's estimate. The pages show these as national averages, on the home page, in the buyer's guide, and as the calculators' starting rate.
+
 ### 3. Write the figures to `data/market-new.json`
 
 Use exactly this shape. Use the close price for every price, and the close-price figure for price per sq ft.
@@ -93,7 +97,8 @@ Use exactly this shape. Use the close price for every price, and the close-price
  ],
  "types": {"Single Family": <B>, "Townhouse": <B>, "Condo": <B Condominium>},
  "beds_sfr": {"0": <C>, "1": <C>, "2": <C>, "3": <C>, "4": <C>, "5+": <C: every bedroomsTotal of 5 or more, summed, including obvious typos like 33>},
- "zips": {"31419": {"sold": <A group count>, "med_price": <A group median close>, "med_dom": <A group median DOM>}, "…": "one entry per five-digit ZIP in A's groups"}
+ "zips": {"31419": {"sold": <A group count>, "med_price": <A group median close>, "med_dom": <A group median DOM>}, "…": "one entry per five-digit ZIP in A's groups"},
+ "mortgage": {"rate_30y": <e.g. 7.21>, "rate_15y": <e.g. 6.59>, "as_of": "<PMMS date, YYYY-MM-DD>", "source": "Freddie Mac Primary Mortgage Market Survey"}
 }
 ```
 
@@ -109,6 +114,7 @@ It checks the figures for:
 - implausible values
 - price ranges that don't add up
 - jumps of more than 30% in price or 60% in sales or listings since the last update
+- a mortgage rate outside 2–12%, a survey date more than 14 days before `as_of`, or a move of more than 1 point
 
 If anything fails, it changes nothing and exits with status 1. If it passes, it:
 
@@ -132,4 +138,5 @@ If anything fails, it changes nothing and exits with status 1. If it passes, it:
 
 ## Run log
 
+- Dec 28, 2026: mortgage rates added to the weekly update (7.21% / 6.59%, Freddie Mac, Dec 24). Fair-housing wording fixed across the neighborhood guide, buyer's guide, Tools, FAQ and seller's guide.
 - Dec 28, 2026: first run straight from the MLS, done by hand in chat (figures through Dec 27). 1,932 sales; all checks passed. Lessons now built into the steps above: add the Georgia filter, compute sale-to-list from call A, and skip the empty-ZIP group.
