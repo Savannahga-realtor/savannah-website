@@ -14,6 +14,26 @@ SRC = ROOT + 'src/old-pages/'
 OUT = ROOT + 'site/'
 HOME = open(OUT + 'index.html').read()
 
+# ---------------------------------------------------------------- page addresses
+# Netlify lowercases every path and serves /page from page.html, so each page's public address is
+# https://savannahga-realtor.com/<lowercase name, no .html>. Files, links, canonical tags, og:url and the
+# sitemap all use that form, so Google never sees a URL that redirects.
+SITE_URL = 'https://savannahga-realtor.com'
+PAGE_NAMES = ['index.html', 'About-John-Blanton.html', 'Book-a-Call.html', 'Home-Valuation.html', 'Moving-to-Savannah.html',
+              'Recently-Sold.html', 'Savannah-Buyers-Closing-Checklist.html', 'Savannah-Buyers-Guide.html',
+              'Savannah-Flood-Insurance-Guide.html', 'Savannah-Market-Overview.html', 'Savannah-Neighborhood-Guide.html',
+              'Savannah-Property-Taxes.html', 'Savannah-Real-Estate-FAQ.html', 'Savannah-Real-Estate-Tools.html',
+              'Savannah-Sellers-Closing-Checklist.html', 'Savannah-Sellers-Guide.html', 'Search-Homes.html', 'thank-you.html']
+def slug(f):
+    f = f.split('/')[-1]
+    return '' if f.lower() == 'index.html' else f[:-5].lower() if f.lower().endswith('.html') else f.lower()
+def url(f): return '/' + slug(f)
+def out_name(f): return (slug(f) or 'index') + '.html'
+_LINK = re.compile(r"""(?<=["'(])(?:\./)?(%s)(#[\w-]*)?(?=["')])""" % '|'.join(re.escape(n) for n in PAGE_NAMES), re.I)
+def clean_links(html):
+    """Point every internal page link at its public address: Savannah-Buyers-Guide.html#x -> /savannah-buyers-guide#x."""
+    return _LINK.sub(lambda m: url(m.group(1)) + (m.group(2) or ''), html)
+
 # ---------------------------------------------------------------- shared chrome pulled from the home page
 def between(s, start, end, include_end=True):
     a = s.index(start); b = s.index(end, a) + (len(end) if include_end else 0)
@@ -294,7 +314,7 @@ def build(p):
     for l in head.find_all('link'):
         href = l.get('href') or ''
         if 'fonts.g' in href or href in ('favicon.ico', 'jb-logo-96.png', 'jb-logo-180.png', 'jb-logo-512.png'): l.decompose()
-    canon = soup.new_tag('link', rel='canonical', href='https://savannahga-realtor.com/' + p['f'])
+    canon = soup.new_tag('link', rel='canonical', href=SITE_URL + url(p['f']))
     head.append(canon)
     for st in soup.find_all('style'):
         st.string = transform_css(st.string or '', defs)
@@ -309,7 +329,7 @@ def build(p):
 <meta property="og:site_name" content="John Blanton, Savannah REALTOR®">
 <meta property="og:title" content="{p['title']}">
 {f'<meta property="og:description" content="{d_now["content"]}">' if d_now else ''}
-<meta property="og:url" content="https://savannahga-realtor.com/{p['f']}">
+<meta property="og:url" content="{SITE_URL + url(p['f'])}">
 <meta property="og:image" content="https://savannahga-realtor.com/img/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">'''
     head.append(BeautifulSoup(og, 'html.parser'))
@@ -388,7 +408,7 @@ def build(p):
     # ---- shared header, menu, footer
     hdr = HEADER
     cur = NAV_MATCH.get(p['f'])
-    if cur: hdr = hdr.replace(f'class="l" href="{cur}"', f'class="l" href="{cur}" aria-current="page"')
+    if cur: hdr = hdr.replace(f'class="l" href="{url(cur)}"', f'class="l" href="{url(cur)}" aria-current="page"')
     top = BeautifulSoup('<a class="skip" href="#main">Skip to content</a>\n' + SPRITE + '\n' + hdr + '\n' + MENU, 'html.parser')
     body.insert(0, top)
     main = body.find('main')
@@ -445,6 +465,6 @@ if __name__ == '__main__':
         soup = build(p)
         html = post(str(soup), p)
         if not html.lstrip().lower().startswith('<!doctype'): html = '<!DOCTYPE html>\n' + html
-        html = add_gtag(accentize(html))
-        open(OUT + p['f'], 'w').write(html)
+        html = clean_links(add_gtag(accentize(html)))
+        open(OUT + out_name(p['f']), 'w').write(html)
         print('built', p['f'], len(html))

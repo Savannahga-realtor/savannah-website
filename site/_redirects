@@ -1,2 +1,36 @@
 /thank-you  /thank-you.html  200
 /success    /thank-you.html  200
+
+# Old .html addresses (any letter case) go to the clean public address. Netlify also lowercases paths on its own.
+/About-John-Blanton.html  /about-john-blanton  301!
+/about-john-blanton.html  /about-john-blanton  301!
+/Book-a-Call.html  /book-a-call  301!
+/book-a-call.html  /book-a-call  301!
+/Home-Valuation.html  /home-valuation  301!
+/home-valuation.html  /home-valuation  301!
+/Moving-to-Savannah.html  /moving-to-savannah  301!
+/moving-to-savannah.html  /moving-to-savannah  301!
+/Recently-Sold.html  /recently-sold  301!
+/recently-sold.html  /recently-sold  301!
+/Savannah-Buyers-Closing-Checklist.html  /savannah-buyers-closing-checklist  301!
+/savannah-buyers-closing-checklist.html  /savannah-buyers-closing-checklist  301!
+/Savannah-Buyers-Guide.html  /savannah-buyers-guide  301!
+/savannah-buyers-guide.html  /savannah-buyers-guide  301!
+/Savannah-Flood-Insurance-Guide.html  /savannah-flood-insurance-guide  301!
+/savannah-flood-insurance-guide.html  /savannah-flood-insurance-guide  301!
+/Savannah-Market-Overview.html  /savannah-market-overview  301!
+/savannah-market-overview.html  /savannah-market-overview  301!
+/Savannah-Neighborhood-Guide.html  /savannah-neighborhood-guide  301!
+/savannah-neighborhood-guide.html  /savannah-neighborhood-guide  301!
+/Savannah-Property-Taxes.html  /savannah-property-taxes  301!
+/savannah-property-taxes.html  /savannah-property-taxes  301!
+/Savannah-Real-Estate-FAQ.html  /savannah-real-estate-faq  301!
+/savannah-real-estate-faq.html  /savannah-real-estate-faq  301!
+/Savannah-Real-Estate-Tools.html  /savannah-real-estate-tools  301!
+/savannah-real-estate-tools.html  /savannah-real-estate-tools  301!
+/Savannah-Sellers-Closing-Checklist.html  /savannah-sellers-closing-checklist  301!
+/savannah-sellers-closing-checklist.html  /savannah-sellers-closing-checklist  301!
+/Savannah-Sellers-Guide.html  /savannah-sellers-guide  301!
+/savannah-sellers-guide.html  /savannah-sellers-guide  301!
+/Search-Homes.html  /search-homes  301!
+/search-homes.html  /search-homes  301!

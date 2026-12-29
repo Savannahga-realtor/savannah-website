@@ -58,12 +58,12 @@ def page(p):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{p['title']}</title>
 <meta name="description" content="{og_desc}">
-<link rel="canonical" href="https://savannahga-realtor.com/{p['f']}">
+<link rel="canonical" href="{B.SITE_URL + B.url(p['f'])}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="John Blanton, Savannah REALTOR®">
 <meta property="og:title" content="{p['title']}">
 <meta property="og:description" content="{og_desc}">
-<meta property="og:url" content="https://savannahga-realtor.com/{p['f']}">
+<meta property="og:url" content="{B.SITE_URL + B.url(p['f'])}">
 <meta property="og:image" content="https://savannahga-realtor.com/img/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
 {B.HEAD_SHARED}
@@ -72,7 +72,7 @@ def page(p):
 <body>
 <a class="skip" href="#main">Skip to content</a>
 {B.SPRITE}
-{B.HEADER.replace('class="l" href="' + p['f'] + '"', 'class="l" href="' + p['f'] + '" aria-current="page"')}
+{B.HEADER.replace('class="l" href="' + B.url(p['f']) + '"', 'class="l" href="' + B.url(p['f']) + '" aria-current="page"')}
 {B.MENU}
 <section class="phero" data-hero style="background-image:url(media/{p['img']}.jpg)"><div class="wrap">
 <div class="crumb fx"><a href="index.html">Home</a><span aria-hidden="true">/</span><span>{p['crumb']}</span></div>
@@ -90,7 +90,7 @@ def page(p):
 </body>
 </html>
 '''
-    open(OUT + p['f'], 'w').write(B.add_gtag(head))
+    open(OUT + B.out_name(p['f']), 'w').write(B.clean_links(B.add_gtag(head)))
     print('built', p['f'], len(head))
 
 if __name__ == '__main__':
